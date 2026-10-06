@@ -19,3 +19,16 @@ These files are private visual references selected for the Career OS design libr
 The design logic derived from these references is already integrated in `reference_modules/CV_Visual_Design_Library.md`.
 
 The binary files remain pending upload until the private GitHub repository contains and verifies them.
+
+
+## Additional user-uploaded visual references
+
+These three additional CV references were uploaded during the migration and preserved under `templates/cv/source-files/`. They are not part of the original 14-file integrity gate, but they are retained as extra private design references.
+
+| File | Bytes | Git blob SHA-1 |
+|---|---:|---|
+| `Pink Black and White Modern Interior Designer Resume_20261006_201217_0000.pdf` | 161,143 | `da2ad7401eae02c80100f253c9c671eb06a7f013` |
+| `Professional Simple Minimalist Resume in Black and White Color_20261006_201140_0000.pdf` | 102,796 | `76bc713ceb35a7913abfb36a5b7c93cc414db18c` |
+| `Simple Professional Accounting Executive CV Resume_20261006_200543_0000.pdf` | 235,309 | `e4e731ec732a1b9b1fcd1573846ebf732661d19d` |
+
+They should be treated as `VISUAL_EXAMPLE` sources, never as candidate evidence.
