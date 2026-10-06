@@ -209,6 +209,8 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Methodology](docs/METHODOLOGY.md)
+- [Specialists](docs/SPECIALISTS.md)
 - [Quick Start](docs/QUICKSTART.md)
 - [Workflow](docs/WORKFLOW.md)
 - [Data Model](docs/DATA-MODEL.md)
@@ -220,6 +222,7 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [Release Checklist](docs/RELEASE-CHECKLIST.md)
 - [Repository Rules](docs/REPOSITORY-RULES.md)
 - [Reference Library](docs/REFERENCE-LIBRARY.md)
+- [Migration Report](docs/MIGRATION-REPORT.md)
 
 ## Reference philosophy
 
@@ -228,6 +231,8 @@ Career OS uses professional guidance and sample materials as **references**, nev
 A sample CV may teach hierarchy. An action-verb guide may improve vocabulary. A market guide may suggest a convention. None of those sources prove that a candidate performed a task, earned a qualification, achieved a metric or held a role.
 
 Employer instructions and current verified requirements always outrank generic templates.
+
+The structured reference modules are migrated. The original binary PDF/DOCX/JPG sources are integrity-tracked and currently pending upload to this private repository. See [Binary Reference Upload Status](reference_documents/UPLOAD_STATUS.md).
 
 ## Security and privacy
 
