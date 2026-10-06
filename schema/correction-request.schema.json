@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Career OS Correction Request",
+  "type": "object",
+  "required": [
+    "correction_id",
+    "detected_by",
+    "responsible_skill",
+    "severity",
+    "description",
+    "requested_action",
+    "blocks_pipeline",
+    "status"
+  ],
+  "properties": {
+    "correction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detected_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responsible_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue_type": {
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    "affected_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affected_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "return_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blocks_pipeline": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "RESOLVED",
+        "WONT_FIX"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
