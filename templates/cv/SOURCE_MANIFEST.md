@@ -1,0 +1,21 @@
+# CV Template Source Manifest
+
+These files are private visual references selected for the Career OS design library.
+
+| File | Bytes | SHA-256 | Intended location |
+|---|---:|---|---|
+| `07_JAT_AWC_CV TEMPLATE.pdf` | 416,543 | `99e94308c5c6e8e2fcbdc09e1344c01225c16d8de79159e72007bd13ba5a0bf7` | `templates/cv/source-files/` |
+| `Accessible-MCS-Resume-Template-Bullet-Points.docx` | 3,455,094 | `a9c8ee615634755e69fd771a80664961d85c22c9f2153b3049884924f04e5e45` | `templates/cv/source-files/` |
+| `Blue and White Modern Professional Corporate Resume_20261006_201019_0000.pdf` | 45,548 | `c62eb96a19527ef07f161dde6aa2b0cc0643a694528b8ccc527a709de2887cc7` | `templates/cv/source-files/` |
+| `CV Français professionnel Minimaliste moderne et élégant Beige blanc_20261006_200959_0000.pdf` | 221,593 | `00e10b76efb0b07425ba6019e4aa7b4ecb6355abed8fab694b9012fb0151714b` | `templates/cv/source-files/` |
+| `Dark Grey and White Simple Clean ATS Resume CV Document_20261006_201046_0000.pdf` | 88,082 | `4b2531ae7f64c94b951809f2d5a767c80f7ebf8594b648b4855b901bfcce064e` | `templates/cv/source-files/` |
+| `Minimalist White and Grey Professional Resume_20261006_201412_0000.pdf` | 91,360 | `d893e1b6375482e71e4633aac99109e0242f81ca780a63bda80fab5eb2ab8967` | `templates/cv/source-files/` |
+| `Modern Professional Designer Resume_20261006_200508_0000.pdf` | 76,194 | `4fb85e49c1f201f36d156706345b1c9972d85ac5869036a656dfa2e6843f54c6` | `templates/cv/source-files/` |
+| `63b38b5bac64075a73572db872f29878.jpg` | 192,411 | `65d68c61243e6da83c4091b6af9802770dfedda6ccece39a677e97e81bb451d7` | `templates/cv/references/` |
+| `709326fd91731aa29ef82cc78ddd64ee.jpg` | 222,495 | `a9065dc2eeaa8f45bddd4f63d271c75c67699c2c426a53abb8ccf4ca57f38d63` | `templates/cv/references/` |
+
+## Status
+
+The design logic derived from these references is already integrated in `reference_modules/CV_Visual_Design_Library.md`.
+
+The binary files remain pending upload until the private GitHub repository contains and verifies them.
