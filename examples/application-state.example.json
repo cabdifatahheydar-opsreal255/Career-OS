@@ -1,0 +1,29 @@
+{
+  "application_id": "example-application-001",
+  "state": "LOCKED",
+  "freshness": "CURRENT",
+  "current_stage": "positioning",
+  "candidate_profile_version": "profile-v1",
+  "vacancy_snapshot_version": "vacancy-v1",
+  "application_strategy_version": null,
+  "gates": {
+    "evidence": "PASS",
+    "candidate_profile": "PASS",
+    "vacancy": "PASS",
+    "fit_gap": "PASS",
+    "positioning": "NOT_RUN",
+    "market": "NOT_RUN",
+    "resume": "NOT_RUN",
+    "ats": "NOT_RUN",
+    "human_voice": "NOT_RUN",
+    "red_team": "NOT_RUN",
+    "artifact_qa": "NOT_RUN",
+    "final_release": "NOT_RUN"
+  },
+  "open_corrections": [],
+  "release_status": "NOT_READY",
+  "submission_authorized": false,
+  "notes": [
+    "Sanitized example. Contains no real candidate data."
+  ]
+}
