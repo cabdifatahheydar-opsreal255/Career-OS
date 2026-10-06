@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+<rect width="1200" height="640" rx="28" fill="#0d1117"/>
+<text x="60" y="70" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="34" font-weight="700">Career OS Architecture</text>
+<text x="60" y="105" fill="#8b949e" font-family="Arial, sans-serif" font-size="17">A controlled path from evidence to submission and learning</text>
+<rect x="60" y="150" width="1080" height="110" rx="18" fill="#161b22" stroke="#2f81f7" stroke-width="2"/>
+<text x="90" y="185" fill="#58a6ff" font-family="Arial, sans-serif" font-size="19" font-weight="700">CONTROL LAYER</text>
+<text x="90" y="220" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="18">Orchestrator • Application State • Gates • Handoffs • Rollback • Release Authority</text>
+<rect x="60" y="290" width="1080" height="180" rx="18" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="90" y="325" fill="#56d364" font-family="Arial, sans-serif" font-size="19" font-weight="700">SPECIALIST LAYER</text>
+<text x="90" y="365" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="17">01 Evidence   02 Profile   03 Vacancy   04 Fit/Gap   05 Positioning   06 Market</text>
+<text x="90" y="405" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="17">07 Resume   08 Application Writing   09 ATS   10 Human Voice   11 Red Team</text>
+<text x="90" y="445" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="17">12 Correction   13 Artifact QA   14 Submission   15 Interview/Learning   16 Final Release</text>
+<rect x="60" y="500" width="1080" height="95" rx="18" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+<text x="90" y="535" fill="#e3b341" font-family="Arial, sans-serif" font-size="19" font-weight="700">KNOWLEDGE LAYER</text>
+<text x="90" y="570" fill="#f0f6fc" font-family="Arial, sans-serif" font-size="17">Market Rules • Reference Corpus • CV Design Library • Quality Gates • Templates • Source Governance</text>
+</svg>
