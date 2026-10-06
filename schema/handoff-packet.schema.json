@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Career OS Handoff Packet",
+  "type": "object",
+  "required": [
+    "handoff_id",
+    "application_id",
+    "from_skill",
+    "to_skill",
+    "stage_completed",
+    "gate_status",
+    "outputs",
+    "downstream_ready",
+    "next_action"
+  ],
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "application_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_versions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "stage_completed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate_status": {
+      "enum": [
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locked_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mutable_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "downstream_ready": {
+      "type": "boolean"
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}
