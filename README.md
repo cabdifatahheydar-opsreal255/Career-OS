@@ -232,7 +232,7 @@ A sample CV may teach hierarchy. An action-verb guide may improve vocabulary. A 
 
 Employer instructions and current verified requirements always outrank generic templates.
 
-The structured reference modules are migrated. The original binary PDF/DOCX/JPG sources are integrity-tracked and currently pending upload to this private repository. See [Binary Reference Upload Status](reference_documents/UPLOAD_STATUS.md).
+The structured reference modules are migrated. Binary-source verification is currently **11/14 exact matches**; three canonical source files still require correction. See [Binary Reference Upload Status](reference_documents/UPLOAD_STATUS.md).
 
 ## Security and privacy
 
