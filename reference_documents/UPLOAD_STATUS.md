@@ -1,32 +1,58 @@
 # Binary Reference Upload Status
 
-The Career OS text architecture, skills, reference modules and documentation are migrated.
+## Current verification
 
-The following original binary reference files are approved for this private repository but are not yet present in GitHub because the connected GitHub file actions available in this session support repository text writes but not arbitrary local binary uploads.
+**11 / 14 required binary sources are verified exactly.**
 
-## Canonical career references
+Career OS CI confirmed the following:
 
-| File | Bytes | SHA-256 | Status |
-|---|---:|---|---|
-| `Transferable-Skills-and-Action-Words.pdf` | 62,746 | `7230e1ba21b1f11afa18e969164a74c923a10511f8062fc5283bd424bf6a7d52` | PENDING_UPLOAD |
-| `Harvard_RESUMES_and_COVER_LETTERS_OFFICE.pdf` | 1,095,074 | `9f293bc2c3c86f4cf0f9c0e104b6d3f36508d8f435ac2ca4d7b95a4a70ac1aee` | PENDING_UPLOAD |
-| `CV eksempler ENG Experienced A4 0924.pdf` | 226,587 | `3d6f47f29b1fd487dc38cf906ff94ef9613f8c050157a30b4caaafba713987da` | PENDING_UPLOAD |
-| `cambridgecvsandapplications.pdf` | 14,306,942 | `f0d44bb992efc61d9bce157cfa0efbae1e1133d414ee1e210a62f1596651160c` | PENDING_UPLOAD |
-| `2024-gsas-cvs-and-cover-letters.pdf` | 4,656,411 | `ffaecb327ddad4ec7cfeaa2d6ee3f332379b9280ee768db51dfc2f49d5fb2c4e` | PENDING_UPLOAD |
+- 4 / 5 canonical career-reference PDFs: exact match
+- 7 / 7 required CV PDF/DOCX source templates: exact match
+- 0 / 2 required JPG design references: uploaded copies differ from the canonical originals
 
-## Destination
+I also reorganized the uploaded CV templates into their correct repository path:
+`templates/cv/source-files/`.
 
-Upload these exact files into:
+## Remaining 3 files
 
-`reference_documents/`
+### Missing canonical PDF
 
-Keep the filenames unchanged so the integrity manifest remains usable.
+`reference_documents/CV eksempler ENG Experienced A4 0924.pdf`
 
-## Verification
+Expected:
+- bytes: 226,587
+- SHA-256: `3d6f47f29b1fd487dc38cf906ff94ef9613f8c050157a30b4caaafba713987da`
+- Git blob SHA-1: `5b9b75b40108abef0d7ae3a9ca2b1a906706f0e6`
 
-After upload, verify:
-1. filename;
-2. byte size;
-3. Git blob or downloaded-file hash against the recorded source hash.
+### JPG reference 1 — uploaded copy is not byte-identical
 
-Do not mark the reference migration complete until all five files pass verification.
+`templates/cv/references/63b38b5bac64075a73572db872f29878.jpg`
+
+Canonical expected:
+- bytes: 192,411
+- SHA-256: `65d68c61243e6da83c4091b6af9802770dfedda6ccece39a677e97e81bb451d7`
+
+Current GitHub upload:
+- bytes: 86,418
+- SHA-256: `efa4000411d38afb1c4e604a031caedb7f1fb580d3ecc0cc9a545210fcf94b61`
+
+### JPG reference 2 — uploaded copy is not byte-identical
+
+`templates/cv/references/709326fd91731aa29ef82cc78ddd64ee.jpg`
+
+Canonical expected:
+- bytes: 222,495
+- SHA-256: `a9065dc2eeaa8f45bddd4f63d271c75c67699c2c426a53abb8ccf4ca57f38d63`
+
+Current GitHub upload:
+- bytes: 105,856
+- SHA-256: `f7990bb1d96960bc7ad3fd8e84f333f78d2629db0a0d59a04531e9e2848a10cc`
+
+## Completion rule
+
+Do not mark the binary-source migration fully complete until all 14 required files pass the integrity verifier.
+
+The repository workflow runs:
+`python tests/verify_binary_sources.py`
+
+A green workflow means the expected source set is intact.
