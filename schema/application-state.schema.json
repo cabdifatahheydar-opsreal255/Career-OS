@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Career OS Application State",
+  "type": "object",
+  "required": [
+    "application_id",
+    "state",
+    "freshness",
+    "gates",
+    "current_stage"
+  ],
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "UNLOCKED",
+        "LOCKED",
+        "FROZEN"
+      ]
+    },
+    "freshness": {
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "SUPERSEDED",
+        "SUBMITTED_FROZEN"
+      ]
+    },
+    "current_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_profile_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vacancy_snapshot_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "application_strategy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "NOT_RUN",
+          "PASS",
+          "WARNING",
+          "FAIL",
+          "BLOCKED"
+        ]
+      }
+    },
+    "open_corrections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "release_status": {
+      "enum": [
+        "NOT_READY",
+        "RELEASE_BLOCKED",
+        "RELEASE_APPROVED",
+        "SUBMITTED"
+      ]
+    },
+    "submission_authorized": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
