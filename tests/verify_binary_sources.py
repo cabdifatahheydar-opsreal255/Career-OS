@@ -17,8 +17,8 @@ EXPECTED = {
     "templates/cv/source-files/Dark Grey and White Simple Clean ATS Resume CV Document_20261006_201046_0000.pdf": (88082, "4b2531ae7f64c94b951809f2d5a767c80f7ebf8594b648b4855b901bfcce064e"),
     "templates/cv/source-files/Minimalist White and Grey Professional Resume_20261006_201412_0000.pdf": (91360, "d893e1b6375482e71e4633aac99109e0242f81ca780a63bda80fab5eb2ab8967"),
     "templates/cv/source-files/Modern Professional Designer Resume_20261006_200508_0000.pdf": (76194, "4fb85e49c1f201f36d156706345b1c9972d85ac5869036a656dfa2e6843f54c6"),
-    "templates/cv/references/63b38b5bac64075a73572db872f29878.jpg": (192411, "65d68c61243e6da83c4091b6af9802770dfedda6ccece39a677e97e81bb451d7"),
-    "templates/cv/references/709326fd91731aa29ef82cc78ddd64ee.jpg": (222495, "a9065dc2eeaa8f45bddd4f63d271c75c67699c2c426a53abb8ccf4ca57f38d63"),
+    "templates/cv/references/James_Carter_CV_Reference.pdf": (266993, "a2fa191b77949be558f3525e57a56a62d739950ba2522dd086ba4c2f67f171a7"),
+    "templates/cv/references/Emma_Thompson_CV_Reference.pdf": (304598, "6ed5902704c97a117b42b1d6c569df2beb820a4ce76de0069202d2e71efd3884"),
 }
 
 missing = []
