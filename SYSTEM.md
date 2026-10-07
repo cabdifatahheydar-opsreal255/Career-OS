@@ -63,3 +63,15 @@ When clarification is necessary, batch related questions where practical. Otherw
 ## Correction rule
 
 Send a defect to the earliest specialist whose output first became wrong. Mark only affected downstream outputs stale and rerun the minimum necessary path.
+
+
+## v5 composition guarantees
+
+11. Specific vacancy evidence may not be replaced by smoother but weaker prose.
+12. A newer artifact version must pass regression comparison before release.
+13. ATS retrievability is reported separately from eligibility and job-fit.
+14. Professional profiles are concise introductions, not compressed CVs.
+15. Cover letters use evidence-led hooks and do not default to generic application announcements.
+16. CV chronology is left-aligned by default unless another layout is explicitly selected and validated.
+17. One-page documents must use page space intentionally without filler or unsafe compression.
+18. Candidate PII is excluded from the repository by default.

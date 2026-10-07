@@ -2,6 +2,8 @@
 
 # Career OS
 
+> **v5 development:** active on branch `career-os-v5`. v5 adds evidence-density, composition, regression and page-utilization controls on top of the v4 truth/ATS/release architecture.
+
 **Career OS is a private, evidence-first operating system for building, auditing, releasing, submitting, and learning from high-quality career applications.**
 
 It coordinates 16 specialist components across evidence, vacancy intelligence, fit analysis, positioning, market localization, CV/resume architecture, application writing, ATS retrievability, human voice, adversarial review, artifact QA, release control, submission integrity, and interview preparation.
@@ -219,6 +221,9 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [CV Design System](docs/CV-DESIGN-SYSTEM.md)
 - [CV & Cover Letter Production Standard](docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md)
 - [Content Integrity](docs/CONTENT-INTEGRITY.md)
+- [Career OS v5 Specification](docs/V5-SPECIFICATION.md)
+- [AI Onboarding](docs/AI-ONBOARDING.md)
+- [AI Compatibility](docs/AI-COMPATIBILITY.md)
 - [Professional Profile / Summary Standard](docs/PROFESSIONAL-PROFILE-SUMMARY-STANDARD.md)
 - [International Localization](docs/INTERNATIONAL-LOCALIZATION.md)
 - [Source Governance](docs/SOURCE-GOVERNANCE.md)
