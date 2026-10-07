@@ -1517,3 +1517,28 @@ Support source-backed modes:
 Do not force a professional one-page cover-letter convention onto academic materials when field instructions differ.
 
 Do not reuse sample candidate wording as factual content.
+
+# Mandatory fixed one-page cover-letter rules
+
+When a cover letter is required to be exactly one page, Specialist 08 MUST apply `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`.
+
+The cover letter must not simply rewrite the CV into paragraphs.
+
+Use four functional blocks:
+
+1. opening: role + strongest qualification;
+2. evidence: one or two strongest role-specific examples;
+3. why this employer/role: concrete vacancy/organization connection;
+4. closing: contribution + interview invitation/availability.
+
+For a fixed one-page letter:
+
+- use the same visual family as the CV;
+- preserve the same contact details;
+- maintain readable typography and margins;
+- avoid compressing all text into the upper half;
+- use the full page intentionally without padding with filler;
+- do not invent motivation, metrics, or employer facts;
+- do not repeat long skill lists already visible in the CV.
+
+A cover letter with a large unused lower half fails visual-balance QA even if it is technically one page.
