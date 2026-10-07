@@ -1496,3 +1496,23 @@ Block release when:
 - historical legal guidance was reused as current fact;
 - source sample claims were copied into candidate content;
 - photo/reference/address choice conflicts with the locked Market Profile.
+
+# Fixed one-page package release override
+
+When the application package requires a fixed one-page CV/resume and/or cover letter, Final Release MUST verify a PASS from `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`.
+
+Release is BLOCKED if any applicable check fails, including:
+
+- chronology/credibility unresolved;
+- inconsistent date precision;
+- contact/header clipping;
+- unreadable contact line;
+- ATS extraction order failure;
+- body text below approved minimum;
+- giant unused page region;
+- overcrowded section;
+- weak page balance;
+- CV and cover letter visual mismatch;
+- one-page count achieved only through excessive compression.
+
+“One page” is a hard format requirement, not a license to weaken professional quality.
