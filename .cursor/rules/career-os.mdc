@@ -1,0 +1,22 @@
+---
+description: Career OS repository rules
+alwaysApply: true
+---
+
+# Career OS
+
+Read before editing:
+- `AI-ENTRYPOINT.md`
+- `SYSTEM.md`
+- `docs/V5-SPECIFICATION.md`
+- `docs/AI-ONBOARDING.md`
+
+Rules:
+- use earliest-owner correction;
+- canonical behavior lives in `skills/`;
+- never fabricate or strengthen unsupported evidence;
+- never hide eligibility gaps;
+- preserve dates and specific evidence;
+- no real candidate PII in repository by default;
+- ATS retrievability is not hiring probability;
+- run `python tests/validate_repository.py` after material changes.
