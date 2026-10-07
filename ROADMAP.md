@@ -40,3 +40,27 @@
 - outcome dashboards;
 - reusable market-profile packs;
 - structured interview question banks generated from exact submitted evidence.
+
+
+## v5 branch
+
+Active development branch: `career-os-v5`
+
+v5 focus:
+- evidence-density engine;
+- professional-profile composer;
+- cover-letter hook and compression engine;
+- chronology presentation engine;
+- page-utilization engine;
+- ATS evidence mapping;
+- cross-version regression;
+- cross-document story consistency;
+- rendered visual QA;
+- privacy-safe repository defaults.
+
+Before merging v5:
+- validate all canonical files;
+- add sanitized regression fixtures;
+- confirm no candidate PII;
+- run repository checks;
+- review v5 specification against real application test cases.
