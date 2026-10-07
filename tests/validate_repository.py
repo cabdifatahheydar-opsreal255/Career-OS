@@ -144,3 +144,28 @@ for rel in [
 ]:
     if not (ROOT / rel).is_file():
         fail(f"missing execution-layer file: {rel}")
+
+
+for rel in [
+    "career_os/io_utils.py",
+    "career_os/scoring.py",
+    "career_os/ats.py",
+    "career_os/compare.py",
+    "career_os/vacancy.py",
+    "career_os/rendering.py",
+    "career_os/planner.py",
+]:
+    if not (ROOT / rel).is_file():
+        fail(f"missing operational-pipeline module: {rel}")
+
+
+for rel in [
+    "schema/evidence-bundle.schema.json",
+    "schema/vacancy-bundle.schema.json",
+    "schema/positioning.schema.json",
+]:
+    path = ROOT / rel
+    if not path.is_file():
+        fail(f"missing operational schema: {rel}")
+    with path.open(encoding="utf-8") as fh:
+        json.load(fh)

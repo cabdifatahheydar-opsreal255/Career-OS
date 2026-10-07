@@ -1,73 +1,46 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Career OS Application State",
+  "title": "Career OS Runtime Application State v5.2",
   "type": "object",
   "required": [
     "application_id",
-    "state",
-    "freshness",
+    "job_title",
+    "employer",
+    "current_stage",
+    "overall_status",
+    "release_status",
+    "submission_authorized",
+    "sources",
+    "artifacts",
+    "scores",
     "gates",
-    "current_stage"
+    "open_issues",
+    "history"
   ],
   "properties": {
     "application_id": {
       "type": "string",
       "minLength": 1
     },
-    "state": {
-      "enum": [
-        "UNLOCKED",
-        "LOCKED",
-        "FROZEN"
+    "job_title": {
+      "type": [
+        "string",
+        "null"
       ]
     },
-    "freshness": {
-      "enum": [
-        "CURRENT",
-        "STALE",
-        "SUPERSEDED",
-        "SUBMITTED_FROZEN"
+    "employer": {
+      "type": [
+        "string",
+        "null"
       ]
     },
     "current_stage": {
       "type": "string",
       "minLength": 1
     },
-    "candidate_profile_version": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "vacancy_snapshot_version": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "application_strategy_version": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "gates": {
-      "type": "object",
-      "additionalProperties": {
-        "enum": [
-          "NOT_RUN",
-          "PASS",
-          "WARNING",
-          "FAIL",
-          "BLOCKED"
-        ]
-      }
-    },
-    "open_corrections": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "overall_status": {
+      "type": "string",
+      "minLength": 1
     },
     "release_status": {
       "enum": [
@@ -80,10 +53,56 @@
     "submission_authorized": {
       "type": "boolean"
     },
-    "notes": {
+    "sources": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "object"
+    },
+    "scores": {
+      "type": "object"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "PASS_WITH_WARNING",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_issues": {
+      "type": "array",
+      "items": {}
+    },
+    "next_action": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "history": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "object"
       }
     }
   },

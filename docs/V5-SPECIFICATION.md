@@ -2,7 +2,7 @@
 
 ## Status
 
-**DRAFT — branch: `career-os-v5`**
+**ACTIVE — mainline v5 architecture**
 
 ## Why v5 exists
 
@@ -392,3 +392,54 @@ A v5 application package is successful when it is:
 - defensible in interview;
 - privacy-safe;
 - free from silent regression.
+
+
+---
+
+# 12. Operational execution layer
+
+Career OS v5.2 adds a provider-independent runtime under `career_os/`.
+
+The runtime separates deterministic controls from AI judgment.
+
+## Deterministic operations
+
+- application-state creation;
+- evidence/vacancy JSON ingestion;
+- fit arithmetic;
+- ATS term-retrievability scoring;
+- protected-evidence/date regression comparison;
+- DOCX→PDF rendering adapter;
+- PDF render-QA asset generation;
+- gate-state enforcement;
+- next-action planning.
+
+## AI-owned operations
+
+- evidence verification;
+- vacancy normalization;
+- semantic match mapping;
+- positioning;
+- CV and cover-letter writing;
+- Human Voice editing;
+- semantic cross-document review;
+- rendered visual judgment;
+- positive success review.
+
+## Execution principle
+
+Generating an AI task packet does not complete the stage.
+
+The owning specialist must produce the required result and the gate must be explicitly updated.
+
+## Runtime privacy
+
+The default runtime is `.career-os/`.
+
+It is excluded from Git because it may contain candidate PII, vacancy snapshots, drafts and application artifacts.
+
+## Planner
+
+`python -m career_os run-application --id <id> --create-packet`
+
+selects the next valid step without skipping unresolved gates.

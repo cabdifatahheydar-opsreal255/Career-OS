@@ -64,3 +64,27 @@ Before merging v5:
 - confirm no candidate PII;
 - run repository checks;
 - review v5 specification against real application test cases.
+
+
+## Completed in v5.2
+
+- provider-independent execution commands;
+- local runtime application state;
+- normalized evidence/vacancy/positioning schemas;
+- deterministic fit scoring;
+- operational ATS retrievability scoring;
+- protected-evidence/date regression comparison;
+- rendering adapters;
+- next-action application planner;
+- runtime privacy boundary under `.career-os/`;
+- expanded execution-layer unit tests.
+
+## Next execution work
+
+- deterministic cross-document field comparison;
+- structured chronology overlap checker;
+- evidence-density ranking command;
+- provider adapters that can automatically consume execution packets;
+- optional local web UI / dashboard;
+- packaged CLI entry point for installation as `career-os`;
+- end-to-end sanitized fixture application in CI.

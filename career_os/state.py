@@ -10,9 +10,14 @@ DEFAULT_STATE = {
     "employer": None,
     "current_stage": "INTAKE",
     "overall_status": "ACTIVE",
+    "release_status": "NOT_READY",
+    "submission_authorized": False,
+    "sources": {},
     "artifacts": {},
+    "scores": {},
     "gates": {},
     "open_issues": [],
+    "next_action": None,
     "history": [],
 }
 
@@ -39,6 +44,8 @@ STAGE_ORDER = [
     "SUBMITTED_FROZEN",
 ]
 
+GATE_STATUSES = {"NOT_RUN", "PASS", "PASS_WITH_WARNING", "BLOCKED", "NOT_APPLICABLE"}
+
 def load_state(path: Path) -> Dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(f"Application state not found: {path}")
@@ -58,4 +65,11 @@ def advance_stage(state: Dict[str, Any], stage: str, event: str) -> None:
     state.setdefault("history", []).append({"event": event, "stage": stage})
 
 def set_gate(state: Dict[str, Any], gate: str, status: str, notes: str | None = None) -> None:
+    if status not in GATE_STATUSES:
+        raise ValueError(f"Invalid gate status: {status}")
     state.setdefault("gates", {})[gate] = {"status": status, "notes": notes}
+
+def record_event(state: Dict[str, Any], event: str, **details: Any) -> None:
+    item = {"event": event}
+    item.update(details)
+    state.setdefault("history", []).append(item)
