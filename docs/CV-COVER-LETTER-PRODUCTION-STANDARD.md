@@ -91,3 +91,15 @@ For most fixed one-page professional CVs:
 Canonical rules:
 `skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md`
 
+## Cover-letter header structure
+
+By default, a cover letter begins:
+
+Date → Employer → Organization/location → Subject → Salutation → Hook.
+
+Do not duplicate the CV's large identity header at the top of the letter unless specifically requested.
+
+Contact details may be placed discreetly in the footer or signature area.
+
+Canonical rules:
+`skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`
