@@ -184,3 +184,31 @@ Hard override:
 
 Canonical standard:
 `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`
+
+
+## Evidence Preservation / Regression Gate
+
+Required: PASS.
+
+Block when:
+- critical/high vacancy evidence is lost unintentionally;
+- Direct evidence is weakened into generic wording;
+- dates/titles/qualifications drift without approved evidence;
+- unsupported new claims appear.
+
+## Quantified Claim Verification Gate
+
+Required: PASS.
+
+Every applicant-facing number must be traceable to VERIFIED or USER_CONFIRMED evidence with clear ownership.
+
+Block unsupported metrics.
+
+## Cross-Document Consistency Gate
+
+Required: PASS.
+
+CV, cover letter, application email, forms, and statements must agree on material facts.
+
+Acceptable omission is allowed.
+Contradiction is blocked.
