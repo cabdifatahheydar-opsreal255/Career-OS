@@ -2,7 +2,7 @@
 
 # Career OS
 
-> **v5 development:** active on branch `career-os-v5`. v5 adds evidence-density, composition, regression and page-utilization controls on top of the v4 truth/ATS/release architecture.
+> **Career OS v5:** active on `main`. The system now includes universal AI onboarding, evidence-density/composition controls, regression protection, and a provider-independent operational execution layer.
 
 **Career OS is a private, evidence-first operating system for building, auditing, releasing, submitting, and learning from high-quality career applications.**
 
@@ -272,6 +272,7 @@ python -m career_os build-cover-letter --id demo --source evidence.json --vacanc
 python -m career_os run-ats --id demo --artifact final-cv.pdf --vacancy vacancy.json
 python -m career_os render-qa --id demo --artifact final-cv.pdf
 python -m career_os final-release --id demo
+python -m career_os run-application --id demo --create-packet
 ```
 
 See [Execution Layer](docs/EXECUTION-LAYER.md).
