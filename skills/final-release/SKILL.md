@@ -1516,3 +1516,22 @@ Release is BLOCKED if any applicable check fails, including:
 - one-page count achieved only through excessive compression.
 
 “One page” is a hard format requirement, not a license to weaken professional quality.
+
+# Content Integrity Release Override
+
+Final Release MUST verify PASS for:
+
+- Evidence Preservation / Cross-Version Regression
+- Quantified Claim Verification
+- Cross-Document Consistency
+
+Release is BLOCKED when:
+- a newer version lost vacancy-critical evidence;
+- a specific Direct claim was weakened into generic wording;
+- an unsupported metric appears;
+- a qualification/date/title changed without approved evidence;
+- CV and cover letter disagree materially;
+- the design rewrite improved appearance while reducing evidentiary strength.
+
+The newest version is not automatically the best version. Release the strongest compliant version, not simply the latest one.
+
