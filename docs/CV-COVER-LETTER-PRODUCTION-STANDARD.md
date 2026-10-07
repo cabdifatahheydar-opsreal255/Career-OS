@@ -72,3 +72,22 @@ One failed hard check blocks release.
 
 The full operating specification is in:
 `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`.
+
+## Professional profile / summary
+
+When a CV includes a profile, use the Career OS Professional Profile / Summary Standard.
+
+For most fixed one-page professional CVs:
+- one paragraph;
+- normally 40–65 words;
+- normally 2–3 sentences;
+- professional identity first;
+- two or three connected strengths;
+- evidence-backed working context;
+- no keyword inventory;
+- no empty self-praise;
+- no manual line breaks or stretched justification.
+
+Canonical rules:
+`skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md`
+
