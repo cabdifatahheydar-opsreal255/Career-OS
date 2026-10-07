@@ -15,3 +15,6 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+
+# Career OS runtime workspaces (may contain candidate PII)
+.career-os/
