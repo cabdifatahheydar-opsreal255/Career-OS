@@ -1563,3 +1563,27 @@ The cover letter may intentionally omit CV details, but it may not:
 
 The cover letter should complement the CV rather than duplicate it.
 
+# Cover Letter Opening / Hook Standard
+
+Specialist 08 MUST apply:
+
+`skills/quality-gates/COVER_LETTER_OPENING_HOOK_STANDARD.md`
+
+Do not default to:
+- "I am applying for..."
+- "I am writing to apply for..."
+- "Please accept my application for..."
+
+The opening should lead with:
+
+**role need + candidate identity + strongest verified evidence/context**
+
+The hook must be vacancy-specific, evidence-backed, and difficult to reuse unchanged for unrelated applications.
+
+After the hook, the letter should move through:
+1. strongest evidence;
+2. why this employer/context;
+3. contribution and closing.
+
+Do not turn the opening into a list of every skill or qualification.
+
