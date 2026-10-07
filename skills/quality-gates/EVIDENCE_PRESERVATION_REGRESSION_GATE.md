@@ -182,3 +182,18 @@ BLOCKED when:
 - material source-backed detail disappears unintentionally.
 
 A blocked result routes to the earliest owning specialist.
+
+# Profile / Summary Regression Check
+
+When a professional summary is rewritten, compare it against the selected evidence inventory.
+
+A rewrite fails when:
+- a specific vacancy-relevant function disappears without reason;
+- verified setting/population evidence is replaced with generic wording;
+- accurate volunteer/placement status disappears;
+- qualification status is strengthened;
+- the summary becomes a keyword list;
+- the new profile duplicates the skills section instead of providing an overview.
+
+A shorter profile is allowed only when the removed details remain represented appropriately elsewhere in the CV and the vacancy-critical evidence is still preserved.
+
