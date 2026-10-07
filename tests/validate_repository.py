@@ -28,6 +28,7 @@ REQUIRED_DOCS = [
     "docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md",
     "docs/CONTENT-INTEGRITY.md",
     "docs/PROFESSIONAL-PROFILE-SUMMARY-STANDARD.md",
+    "docs/V5-SPECIFICATION.md",
 ]
 
 SKILLS = [
@@ -110,3 +111,7 @@ for rel in [
 
 if not (ROOT / "skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md").is_file():
     fail("missing mandatory professional profile/summary standard")
+
+
+if not (ROOT / "skills/quality-gates/V5_COMPOSITION_STANDARD.md").is_file():
+    fail("missing Career OS v5 composition standard")
