@@ -1648,3 +1648,30 @@ Additional hard checks:
 - final rendered image is inspected, not merely the source document.
 
 Any one of these failures blocks Artifact QA.
+
+# Cross-Document Consistency Artifact Check
+
+Before Artifact QA can PASS, Specialist 13 must verify the final exported artifacts against:
+
+`skills/quality-gates/CROSS_DOCUMENT_CONSISTENCY_GATE.md`
+
+Check at minimum:
+- name;
+- phone;
+- email;
+- target role;
+- employer;
+- job titles;
+- employment types;
+- dates;
+- degrees;
+- completion years;
+- certificates;
+- metrics;
+- key duties;
+- filenames/version identity.
+
+Also confirm that the rendered artifacts preserve the evidence inventory approved before design.
+
+A PDF that is visually correct but has lost strong source-backed evidence is not QA-passed.
+
