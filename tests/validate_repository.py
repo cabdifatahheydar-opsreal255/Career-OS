@@ -26,6 +26,7 @@ REQUIRED_DOCS = [
     "docs/SOURCE-GOVERNANCE.md",
     "docs/RELEASE-CHECKLIST.md",
     "docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md",
+    "docs/CONTENT-INTEGRITY.md",
 ]
 
 SKILLS = [
@@ -95,3 +96,12 @@ for token in [
         fail(f"README missing expected system concept: {token}")
 
 print("Career OS repository structure: PASS")
+
+
+for rel in [
+    "skills/quality-gates/EVIDENCE_PRESERVATION_REGRESSION_GATE.md",
+    "skills/quality-gates/QUANTIFIED_CLAIM_VERIFICATION_GATE.md",
+    "skills/quality-gates/CROSS_DOCUMENT_CONSISTENCY_GATE.md",
+]:
+    if not (ROOT / rel).is_file():
+        fail(f"missing mandatory content-integrity gate: {rel}")
