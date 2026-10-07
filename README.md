@@ -218,6 +218,7 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [Quality Gates](docs/QUALITY-GATES.md)
 - [CV Design System](docs/CV-DESIGN-SYSTEM.md)
 - [CV & Cover Letter Production Standard](docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md)
+- [Content Integrity](docs/CONTENT-INTEGRITY.md)
 - [International Localization](docs/INTERNATIONAL-LOCALIZATION.md)
 - [Source Governance](docs/SOURCE-GOVERNANCE.md)
 - [Release Checklist](docs/RELEASE-CHECKLIST.md)
