@@ -136,3 +136,20 @@ Then run the appropriate command:
 The command writes runtime state and task packets under `.career-os/`, which is ignored by Git because it may contain candidate PII.
 
 An AI agent should execute the generated packet using the canonical specialist skill and quality gates, then record gate status with `set-gate`.
+
+
+## v5.2 operational commands
+
+The execution layer now includes deterministic operations for evidence/vacancy ingestion, fit scoring, ATS retrieval scoring, version regression, rendering adapters and next-action planning.
+
+Before inventing a manual workflow, run:
+
+`python -m career_os list-commands`
+
+For an existing application, prefer:
+
+`python -m career_os run-application --id <application-id> --create-packet`
+
+This returns the next valid step based on runtime state.
+
+Do not mark a semantic AI task complete merely because its execution packet was generated. Completion requires the owning specialist's output and the relevant gate update.
