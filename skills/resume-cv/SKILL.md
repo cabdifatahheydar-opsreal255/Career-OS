@@ -1784,3 +1784,28 @@ When explicitly requested:
 The single-line version may be used only when it fits at readable size without clipping.
 
 A one-page CV that technically fits but is visibly top-heavy, under-filled, over-compressed, or poorly balanced fails the Resume quality gate.
+
+# Evidence Preservation and Regression Rule
+
+Before rewriting or redesigning a tailored resume/CV, Specialist 07 MUST create an evidence inventory of the vacancy-critical claims selected for the current application.
+
+After each substantive new version, compare Version N against Version N+1 using:
+
+`skills/quality-gates/EVIDENCE_PRESERVATION_REGRESSION_GATE.md`
+
+Do not replace precise Direct evidence with smoother generic language.
+
+Examples of protected evidence types include:
+- exact clinical/technical functions;
+- methods and tools;
+- referral/documentation duties;
+- target-population/context evidence;
+- qualification completion years;
+- verified achievements;
+- verified metrics.
+
+If critical/high evidence disappears unintentionally, the new resume version is BLOCKED.
+
+All numeric claims must also pass:
+`skills/quality-gates/QUANTIFIED_CLAIM_VERIFICATION_GATE.md`
+
