@@ -5,6 +5,10 @@ All material Career OS changes should be recorded here.
 ## Unreleased
 
 ### Added
+- Evidence-preservation and cross-version regression gate.
+- Quantified-claim verification gate.
+- Cross-document consistency gate.
+- Content-integrity data objects and workflow stages.
 - Mandatory fixed one-page CV and cover-letter production standard with PASS/FAIL release controls.
 - Contact-row integrity rules for fully visible name, phone and email.
 - Page-balance QA to block giant empty lower regions and excessive top compression.
