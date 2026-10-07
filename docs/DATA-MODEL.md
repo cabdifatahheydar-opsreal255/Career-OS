@@ -140,3 +140,67 @@ Contains:
 - return_to
 - blocks_pipeline
 - status
+
+
+## Evidence Inventory Snapshot
+
+Contains:
+- inventory_id
+- application_id
+- vacancy_version
+- selected_evidence
+- requirement_links
+- evidence_status
+- criticality
+- must_preserve
+- may_compress
+- may_omit
+- omission_reason
+- artifact_locations
+
+## Quantified Claim Ledger
+
+Contains:
+- claim_id
+- statement
+- value
+- unit
+- source_claim_ids
+- source_location
+- evidence_status
+- confidence
+- user_confirmed
+- ownership
+- safe_to_publish
+- contradiction_status
+- notes
+
+## Version Regression Report
+
+Contains:
+- from_version
+- to_version
+- added_items
+- removed_items
+- weakened_items
+- strengthened_items
+- unsupported_new_claims
+- changed_dates
+- changed_titles
+- changed_qualifications
+- changed_metrics
+- critical_evidence_loss
+- intentional_removals
+- gate_status
+
+## Cross-Document Consistency Report
+
+Contains:
+- application_id
+- evidence_vault_version
+- document_versions
+- compared_fields
+- acceptable_omissions
+- material_mismatches
+- unsupported_claims
+- gate_status
