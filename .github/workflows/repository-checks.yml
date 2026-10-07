@@ -20,5 +20,8 @@ jobs:
       - name: Validate repository contract
         run: python tests/validate_repository.py
 
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
       - name: Verify binary sources when present
         run: python tests/verify_binary_sources.py
