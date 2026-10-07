@@ -1139,3 +1139,31 @@ The Orchestrator must not treat “fits on one page” as equivalent to “passe
 A fixed one-page document with giant unused lower space, excessive compression, clipped contact information, weak hierarchy, or unreadable typography is BLOCKED.
 
 When the user requests a compact header, preserve the contact row as fully visible selectable text. Phone and email must never clip or wrap awkwardly.
+
+# Mandatory Content Integrity Gates
+
+For every applicant-facing CV/resume and cover-letter workflow, the Orchestrator MUST activate these cross-cutting gates:
+
+- `skills/quality-gates/EVIDENCE_PRESERVATION_REGRESSION_GATE.md`
+- `skills/quality-gates/QUANTIFIED_CLAIM_VERIFICATION_GATE.md`
+- `skills/quality-gates/CROSS_DOCUMENT_CONSISTENCY_GATE.md`
+
+## Required sequence
+
+After initial drafting:
+
+Draft CV / Cover Letter
+→ Evidence Preservation check
+→ Quantified Claim verification
+→ ATS
+→ Human Voice
+→ Evidence Preservation re-check after substantive edits
+→ Red Team
+→ Cross-Document Consistency
+→ Artifact QA
+→ Final Release
+
+Whenever a substantive new version is created, run the Cross-Version Regression Test before downstream release checks.
+
+A later version may not be considered "improved" merely because its design or prose is smoother. If it loses stronger vacancy-relevant evidence, changes dates, introduces unsupported numbers, or creates cross-document inconsistencies, the new version is BLOCKED.
+
