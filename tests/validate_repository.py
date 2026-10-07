@@ -25,6 +25,7 @@ REQUIRED_DOCS = [
     "docs/INTERNATIONAL-LOCALIZATION.md",
     "docs/SOURCE-GOVERNANCE.md",
     "docs/RELEASE-CHECKLIST.md",
+    "docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md",
 ]
 
 SKILLS = [
@@ -59,6 +60,10 @@ for skill in SKILLS:
     rel = Path("skills") / skill / "SKILL.md"
     if not (ROOT / rel).is_file():
         fail(f"missing canonical skill: {rel}")
+
+production_standard = ROOT / "skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md"
+if not production_standard.is_file():
+    fail("missing mandatory CV/Cover Letter production standard")
 
 agents = [
     p for p in (ROOT / "agents").glob("*.md")
