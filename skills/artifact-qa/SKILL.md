@@ -1627,3 +1627,24 @@ When a CV uses a design archetype from `CV_Visual_Design_Library.md`, Artifact Q
 Two-column/sidebar designs are blocked when plain-text extraction reads them out of order.
 
 Attractive appearance never overrides extraction or chronology.
+
+# Mandatory one-page visual balance and header QA
+
+For fixed one-page CV/resume and cover-letter artifacts, Specialist 13 MUST enforce `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`.
+
+Additional hard checks:
+
+- exactly one page when one page is required;
+- candidate name, phone and email are fully visible;
+- contact row is selectable text and not clipped;
+- email does not wrap awkwardly;
+- no giant unused lower-half region;
+- no excessive compression in the upper half;
+- page reads as intentionally composed top-to-bottom;
+- body text is not below the approved minimum;
+- margins are not reduced below the approved minimum merely to force fit;
+- CV and cover letter share a coherent visual family;
+- PDF plain-text extraction preserves logical reading order;
+- final rendered image is inspected, not merely the source document.
+
+Any one of these failures blocks Artifact QA.
