@@ -1754,3 +1754,33 @@ Approved archetypes include:
 Candidate design preference influences selection but never overrides ATS, market, readability, chronology, or evidence integrity.
 
 When useful, create both an ATS-safe version and a human-first version with identical factual content.
+
+# Mandatory fixed one-page production rules
+
+When the Application Strategy sets a fixed one-page CV/resume requirement, Specialist 07 MUST apply `skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`.
+
+In particular:
+
+- do not solve overflow by immediate font shrinking;
+- body text should normally remain 10–11 pt and must not fall below 10 pt without explicit approval;
+- target A4 margins are approximately 15–18 mm unless market/employer rules differ;
+- remove irrelevance and duplication before compressing typography;
+- when the page is under-filled, improve verified evidence, spacing, hierarchy, and vertical balance rather than leaving a giant dead region;
+- date precision must remain consistent with source evidence;
+- overlapping roles that create a credibility concern must be flagged for review rather than silently formatted;
+- skills must not become a keyword wall;
+- the identity/contact header must remain fully visible and selectable.
+
+Preferred header:
+
+`Candidate Name`  
+`Target Professional Title`  
+`City/Country | Phone | Email | LinkedIn`
+
+When explicitly requested:
+
+`Candidate Name | Phone | Email | Location`
+
+The single-line version may be used only when it fits at readable size without clipping.
+
+A one-page CV that technically fits but is visibly top-heavy, under-filled, over-compressed, or poorly balanced fails the Resume quality gate.
