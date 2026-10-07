@@ -77,6 +77,32 @@ python -m career_os final-release --id <id>
 
 Final Release is deterministic: it refuses approval unless every hard gate has PASS status.
 
+### set-gate
+
+AI agents and deterministic checks record gate results with:
+
+```bash
+python -m career_os set-gate \
+  --id <id> \
+  --gate evidence_integrity \
+  --status PASS \
+  --notes "All candidate claims trace to approved evidence."
+```
+
+Allowed statuses:
+- PASS
+- PASS_WITH_WARNING
+- BLOCKED
+- NOT_APPLICABLE
+
+### list-commands
+
+```bash
+python -m career_os list-commands
+```
+
+Prints the provider-independent command contracts.
+
 ### status
 
 ```bash
