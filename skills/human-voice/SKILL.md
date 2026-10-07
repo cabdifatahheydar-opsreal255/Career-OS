@@ -1289,3 +1289,27 @@ Use the Harvard/Cambridge durable language standard:
 - avoid flowery or generic language.
 
 Cambridge's "demonstrate, don't commentate" principle is mandatory for application writing.
+
+# Evidence Preservation After Human Voice Editing
+
+After any substantive Human Voice rewrite, Specialist 10 MUST rerun the evidence-preservation comparison.
+
+Human Voice improvements may change:
+- syntax;
+- rhythm;
+- vocabulary;
+- sentence length;
+- emphasis.
+
+They may not silently remove:
+- critical vacancy evidence;
+- technical/clinical functions;
+- methods/tools;
+- verified scope;
+- verified outcomes;
+- dates;
+- qualifications;
+- ownership distinctions.
+
+If a smoother rewrite contains less proof, the rewrite fails even if the language sounds more natural.
+
