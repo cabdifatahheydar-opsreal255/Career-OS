@@ -1587,3 +1587,14 @@ After the hook, the letter should move through:
 
 Do not turn the opening into a list of every skill or qualification.
 
+# Cover Letter Header / Business-Letter Structure
+
+Specialist 08 MUST apply `skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`.
+
+Default cover-letter order:
+
+Date → Hiring contact/employer → Organization/location → Subject → Salutation → Hook.
+
+Do not copy the CV identity header onto the top of the cover letter by default.
+
+Candidate contact information may appear discreetly in the footer or signature area. The CV and cover letter should share a visual family without requiring identical top-of-page architecture.
