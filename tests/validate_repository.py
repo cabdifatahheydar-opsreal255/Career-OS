@@ -130,3 +130,17 @@ for rel in [
 ]:
     if not (ROOT / rel).is_file():
         fail(f"missing AI interoperability entry point: {rel}")
+
+
+for rel in [
+    "career_os/__init__.py",
+    "career_os/__main__.py",
+    "career_os/cli.py",
+    "career_os/state.py",
+    "career_os/contracts.py",
+    "career_os/packets.py",
+    "docs/EXECUTION-LAYER.md",
+    "tests/test_execution_layer.py",
+]:
+    if not (ROOT / rel).is_file():
+        fail(f"missing execution-layer file: {rel}")
