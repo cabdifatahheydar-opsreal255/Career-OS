@@ -508,3 +508,20 @@ They are not:
 - universal one-page rules;
 - text to copy verbatim.
 
+# Contact-row and page-balance preference
+
+For the user's preferred professional CV family, the design system should prioritize a compact, fully visible identity/contact treatment.
+
+Preferred:
+
+`Candidate Name`  
+`Professional Title`  
+`City/Country | Phone | Email | LinkedIn`
+
+When explicitly requested and readable:
+
+`Candidate Name | Phone | Email | Location`
+
+The contact row must never clip, hide, overlap, or wrap the email unnaturally.
+
+For fixed one-page artifacts, visual balance is mandatory. The layout must not compress content into the upper half while leaving a large unused lower region. White space should be intentional and distributed, not accidental.
