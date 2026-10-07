@@ -222,6 +222,8 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [CV & Cover Letter Production Standard](docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md)
 - [Content Integrity](docs/CONTENT-INTEGRITY.md)
 - [Career OS v5 Specification](docs/V5-SPECIFICATION.md)
+- [AI Onboarding](docs/AI-ONBOARDING.md)
+- [AI Compatibility](docs/AI-COMPATIBILITY.md)
 - [Professional Profile / Summary Standard](docs/PROFESSIONAL-PROFILE-SUMMARY-STANDARD.md)
 - [International Localization](docs/INTERNATIONAL-LOCALIZATION.md)
 - [Source Governance](docs/SOURCE-GOVERNANCE.md)
