@@ -224,6 +224,7 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [Career OS v5 Specification](docs/V5-SPECIFICATION.md)
 - [AI Onboarding](docs/AI-ONBOARDING.md)
 - [AI Compatibility](docs/AI-COMPATIBILITY.md)
+- [Execution Layer](docs/EXECUTION-LAYER.md)
 - [Professional Profile / Summary Standard](docs/PROFESSIONAL-PROFILE-SUMMARY-STANDARD.md)
 - [International Localization](docs/INTERNATIONAL-LOCALIZATION.md)
 - [Source Governance](docs/SOURCE-GOVERNANCE.md)
@@ -257,3 +258,20 @@ Career OS is an actively developed private system. Stable behavior belongs on `m
 ## Project principle
 
 > A strong application is not a beautiful document produced quickly. It is a controlled chain from evidence to decision-ready proof.
+
+
+## Execution layer
+
+Career OS can now be driven through provider-independent commands:
+
+```bash
+python -m career_os new-application --id demo --job-title "Data Analyst" --employer "Example Org"
+python -m career_os audit-cv --id demo --source candidate-cv.pdf
+python -m career_os build-cv --id demo --source evidence.json --vacancy vacancy.json
+python -m career_os build-cover-letter --id demo --source evidence.json --vacancy vacancy.json
+python -m career_os run-ats --id demo --artifact final-cv.pdf --vacancy vacancy.json
+python -m career_os render-qa --id demo --artifact final-cv.pdf
+python -m career_os final-release --id demo
+```
+
+See [Execution Layer](docs/EXECUTION-LAYER.md).

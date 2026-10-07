@@ -112,3 +112,27 @@ For material changes, PR body should include:
 - privacy impact;
 - migration/backward-compatibility impact;
 - unresolved items.
+
+
+## Execution layer
+
+When the requested work maps to a Career OS command, prefer the repository command interface instead of inventing an ad-hoc workflow.
+
+Use:
+
+`python -m career_os list-commands`
+
+Then run the appropriate command:
+- `new-application`
+- `audit-cv`
+- `build-cv`
+- `build-cover-letter`
+- `run-ats`
+- `render-qa`
+- `final-release`
+- `set-gate`
+- `status`
+
+The command writes runtime state and task packets under `.career-os/`, which is ignored by Git because it may contain candidate PII.
+
+An AI agent should execute the generated packet using the canonical specialist skill and quality gates, then record gate status with `set-gate`.
