@@ -1,6 +1,6 @@
 ---
 name: career-application-os-orchestrator
-version: "4.0-draft"
+version: "5.0-draft"
 display_name: "Career Application OS Orchestrator"
 description: >
   Control layer for a multi-specialist international job-application system.
@@ -9,7 +9,7 @@ description: >
   propagates changes, and authorizes final release.
 ---
 
-# Career Application OS v4.0 — Orchestrator Protocol
+# Career Application OS v5.0 — Orchestrator Protocol
 ## Multi-Specialist Orchestration System
 
 ## 0. Purpose
@@ -1167,3 +1167,51 @@ Whenever a substantive new version is created, run the Cross-Version Regression 
 
 A later version may not be considered "improved" merely because its design or prose is smoother. If it loses stronger vacancy-relevant evidence, changes dates, introduces unsupported numbers, or creates cross-document inconsistencies, the new version is BLOCKED.
 
+
+
+# v5 Composition Layer
+
+Career OS v5 adds a mandatory document-composition layer defined by:
+
+- `docs/V5-SPECIFICATION.md`
+- `skills/quality-gates/V5_COMPOSITION_STANDARD.md`
+
+The Orchestrator must now treat the following as first-class gates:
+
+1. Evidence Density Map
+2. Professional Profile Composition
+3. Cover Letter Hook Composition
+4. ATS Evidence Mapping
+5. Cross-Version Regression
+6. Cross-Document Story Consistency
+7. Page Utilization
+8. Rendered Visual QA
+
+## v5 rule: newest is not automatically best
+
+A later artifact version cannot advance merely because it is newer, more polished, or visually improved.
+
+It must prove:
+- no critical evidence loss;
+- no weakened Direct evidence;
+- no date/qualification drift;
+- no unsupported metric;
+- no eligibility masking;
+- no layout-driven content regression.
+
+## v5 rule: ATS is retrievability, not eligibility
+
+The OS may calculate an internal ATS retrievability score.
+
+It must never present that score as:
+- guaranteed employer ATS score;
+- probability of interview;
+- proof of eligibility.
+
+Eligibility gaps remain visible even when ATS retrievability is high.
+
+## v5 privacy default
+
+Real candidate PII and application artifacts must not be committed to the Career-OS repository unless the user explicitly requests repository storage.
+
+Generic/sanitized examples only.
