@@ -27,6 +27,7 @@ REQUIRED_DOCS = [
     "docs/RELEASE-CHECKLIST.md",
     "docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md",
     "docs/CONTENT-INTEGRITY.md",
+    "docs/PROFESSIONAL-PROFILE-SUMMARY-STANDARD.md",
 ]
 
 SKILLS = [
@@ -105,3 +106,7 @@ for rel in [
 ]:
     if not (ROOT / rel).is_file():
         fail(f"missing mandatory content-integrity gate: {rel}")
+
+
+if not (ROOT / "skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md").is_file():
+    fail("missing mandatory professional profile/summary standard")
