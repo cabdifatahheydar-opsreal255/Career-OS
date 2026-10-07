@@ -1,73 +1,206 @@
-# Career OS v5 Execution Layer
+# Career OS v5.2 Operational Execution Layer
 
-Career OS now has a provider-independent command layer.
+Career OS now combines deterministic local commands with AI-executed specialist tasks.
 
-Run commands with:
+The runtime is provider-independent:
 
 ```bash
 python -m career_os <command> ...
 ```
 
-The execution layer does two things:
+The repository remains the source of system logic. Candidate data and application runtime state stay under the ignored `.career-os/` workspace.
 
-1. enforces common state and prerequisite structure;
-2. generates machine-readable task packets that any supported AI can execute.
+## Operational model
 
-It intentionally does **not** embed one AI vendor's API.
+```text
+Command
+  ↓
+Runtime state
+  ↓
+Deterministic operation OR AI execution packet
+  ↓
+Artifact / report
+  ↓
+Gate result
+  ↓
+Planner chooses next valid action
+```
 
-## Commands
+## End-to-end planner
+
+```bash
+python -m career_os run-application --id <id> --create-packet
+```
+
+This does not silently invent missing work. It inspects application state and returns the next valid action.
+
+Examples:
+- no evidence → `ingest-evidence`
+- evidence not verified → `verify-evidence`
+- no vacancy → `ingest-vacancy`
+- no fit report → `score-fit`
+- no positioning → `set-positioning`
+- no CV → `build-cv`
+- ATS not passed → `run-ats`
+- regression not passed → `compare-versions`
+- Artifact QA not passed → `render-qa`
+- all gates passed → `final-release`
+
+## Core commands
 
 ### new-application
 
 ```bash
 python -m career_os new-application \
-  --id youthlink-aux-nurse-2026 \
-  --job-title "Auxiliary Nurse (Pharmacy and IYCF)" \
-  --employer "YouthLink Somalia"
+  --id example-role-2026 \
+  --job-title "Data Analyst" \
+  --employer "Example Org"
 ```
 
-Creates:
-`.career-os/applications/<id>/state.json`
+### ingest-evidence
 
-### audit-cv
+Input is normalized JSON matching `schema/evidence-bundle.schema.json`.
 
 ```bash
-python -m career_os audit-cv --id <id> --source path/to/cv.pdf
+python -m career_os ingest-evidence --id <id> --source evidence.json
 ```
 
-Creates a CV-audit execution packet.
+Evidence ingestion does not automatically verify the claims. The `evidence_integrity` gate remains NOT_RUN until reviewed.
 
-### build-cv
+### verify-evidence
 
 ```bash
-python -m career_os build-cv --id <id> --source evidence.json --vacancy vacancy.json
+python -m career_os verify-evidence --id <id>
 ```
 
-Creates a CV-build packet for the Resume/CV Architect.
+Creates an Evidence Investigator packet for an AI agent.
 
-### build-cover-letter
+### fetch-vacancy
 
 ```bash
-python -m career_os build-cover-letter --id <id> --source evidence.json --vacancy vacancy.json
+python -m career_os fetch-vacancy --id <id> --url "https://example.com/job"
 ```
 
-Creates a cover-letter task packet.
+Downloads visible page text and creates a vacancy-normalization packet.
+
+If a site blocks automated fetching, save or copy the vacancy text manually and normalize it through the Vacancy Intelligence specialist.
+
+### ingest-vacancy
+
+Input is normalized JSON matching `schema/vacancy-bundle.schema.json`.
+
+```bash
+python -m career_os ingest-vacancy --id <id> --source vacancy.json
+```
+
+### score-fit
+
+```bash
+python -m career_os score-fit --id <id>
+```
+
+Computes Career OS deterministic fit scoring from explicit requirement match classes.
+
+The scorer does not infer semantic matches by itself.
+
+### set-positioning
+
+```bash
+python -m career_os set-positioning --id <id> --source positioning.json
+```
+
+Uses `schema/positioning.schema.json`.
+
+### build-cv / build-cover-letter
+
+```bash
+python -m career_os build-cv --id <id>
+python -m career_os build-cover-letter --id <id>
+```
+
+These create provider-independent AI task packets using canonical specialist rules.
+
+### register-artifact
+
+After an AI or document tool creates an artifact:
+
+```bash
+python -m career_os register-artifact --id <id> --kind cv --path final-cv.docx
+```
+
+Supported kinds:
+- cv
+- cover_letter
+- application_email
+- other
 
 ### run-ats
 
 ```bash
-python -m career_os run-ats --id <id> --artifact final-cv.pdf --vacancy vacancy.json
+python -m career_os run-ats --id <id> --artifact final-cv.txt --target 90
 ```
 
-Creates an ATS evidence-map packet.
+Supported text extraction:
+- TXT / MD / JSON
+- DOCX using Python standard-library parsing
+- PDF when `pdftotext` is installed
+
+The result is an **internal ATS retrievability estimate**, not an employer score or hiring probability.
+
+### compare-versions
+
+```bash
+python -m career_os compare-versions \
+  --id <id> \
+  --old cv-v1.docx \
+  --new cv-v2.docx \
+  --inventory protected-evidence.json
+```
+
+Detects:
+- protected evidence loss;
+- lost dates;
+- added/removed lines.
+
+Without a protected inventory the result is PASS_WITH_WARNING, not a final regression PASS.
+
+### render-pdf
+
+```bash
+python -m career_os render-pdf --id <id> --artifact cv.docx --kind cv
+```
+
+DOCX conversion uses LibreOffice/soffice when installed.
 
 ### render-qa
 
 ```bash
-python -m career_os render-qa --id <id> --artifact final-cv.pdf
+python -m career_os render-qa --id <id> --kind cv
 ```
 
-Creates a rendered-artifact QA packet.
+Uses Poppler tools when available:
+- `pdfinfo` for page information;
+- `pdftoppm` for page images;
+- `pdftotext` for extraction.
+
+Machine checks deliberately stop at PASS_WITH_WARNING because an AI/human must inspect the rendered page images before Artifact QA can become PASS.
+
+### set-gate
+
+```bash
+python -m career_os set-gate \
+  --id <id> \
+  --gate artifact_qa \
+  --status PASS \
+  --notes "Rendered pages inspected; no clipping, broken dates or imbalance."
+```
+
+Allowed statuses:
+- NOT_RUN
+- PASS
+- PASS_WITH_WARNING
+- BLOCKED
+- NOT_APPLICABLE
 
 ### final-release
 
@@ -75,33 +208,7 @@ Creates a rendered-artifact QA packet.
 python -m career_os final-release --id <id>
 ```
 
-Final Release is deterministic: it refuses approval unless every hard gate has PASS status.
-
-### set-gate
-
-AI agents and deterministic checks record gate results with:
-
-```bash
-python -m career_os set-gate \
-  --id <id> \
-  --gate evidence_integrity \
-  --status PASS \
-  --notes "All candidate claims trace to approved evidence."
-```
-
-Allowed statuses:
-- PASS
-- PASS_WITH_WARNING
-- BLOCKED
-- NOT_APPLICABLE
-
-### list-commands
-
-```bash
-python -m career_os list-commands
-```
-
-Prints the provider-independent command contracts.
+Release remains blocked until every hard gate is exactly PASS.
 
 ### status
 
@@ -109,27 +216,42 @@ Prints the provider-independent command contracts.
 python -m career_os status --id <id>
 ```
 
-Prints the current application state.
+### list-commands
 
-## AI execution model
+```bash
+python -m career_os list-commands
+```
 
-Any AI agent should:
+## Deterministic vs AI work
 
-1. run the relevant Career OS command;
-2. open the generated packet;
-3. read the canonical specialist skill and quality gates referenced by repository onboarding;
-4. perform the task;
-5. write its result artifact/report outside the repository or in a user-approved workspace;
-6. update gate state through a future state-update command.
+Career OS intentionally separates them.
 
-## Why packets
+Deterministic:
+- state management;
+- JSON ingestion;
+- fit arithmetic;
+- ATS term retrieval scoring;
+- text extraction where supported;
+- version diffs;
+- page rendering adapters;
+- release gate enforcement;
+- next-action planning.
 
-Packets make execution portable.
+AI/specialist:
+- evidence interpretation;
+- vacancy normalization;
+- semantic requirement mapping;
+- positioning;
+- CV/cover-letter writing;
+- Human Voice review;
+- cross-document semantic consistency;
+- visual judgment;
+- positive success review.
 
-Claude, Codex, Copilot, Gemini, Cursor, ChatGPT or another agent can all receive the same packet and operate from the same contracts.
+This separation prevents a language model from silently bypassing hard system controls.
 
 ## Privacy
 
-The default workspace `.career-os/` is runtime state and should not be committed.
+`.career-os/` is ignored by Git.
 
-Real candidate PII belongs in the runtime workspace, not the repository.
+It may contain candidate PII and must remain outside repository commits unless the user explicitly authorizes storage.
