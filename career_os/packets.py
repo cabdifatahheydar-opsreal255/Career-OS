@@ -4,7 +4,7 @@ from typing import Any, Dict
 
 def make_packet(command: str, state: Dict[str, Any], inputs: Dict[str, Any]) -> Dict[str, Any]:
     return {
-        "career_os_version": "5.1.0-draft",
+        "career_os_version": "5.2.0-draft",
         "command": command,
         "application_id": state.get("application_id"),
         "current_stage": state.get("current_stage"),
@@ -13,6 +13,7 @@ def make_packet(command: str, state: Dict[str, Any], inputs: Dict[str, Any]) -> 
             "Read SYSTEM.md",
             "Read docs/V5-SPECIFICATION.md",
             "Read docs/AI-ONBOARDING.md",
+            "Read docs/EXECUTION-LAYER.md",
             "Use the earliest owning specialist",
             "Never fabricate candidate evidence",
             "Never hide eligibility gaps",
