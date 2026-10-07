@@ -83,6 +83,27 @@ def cmd_final_release(args: argparse.Namespace) -> int:
     print(json.dumps({"release": "APPROVED"}, indent=2))
     return 0
 
+def cmd_set_gate(args: argparse.Namespace) -> int:
+    workspace = Path(args.workspace)
+    state_path = _state_path(workspace, args.id)
+    state = load_state(state_path)
+    allowed = {"PASS", "PASS_WITH_WARNING", "BLOCKED", "NOT_APPLICABLE"}
+    if args.status not in allowed:
+        raise SystemExit(f"Invalid gate status: {args.status}")
+    set_gate(state, args.gate, args.status, args.notes)
+    state.setdefault("history", []).append({
+        "event": "gate_updated",
+        "gate": args.gate,
+        "status": args.status,
+    })
+    save_state(state_path, state)
+    print(json.dumps({"gate": args.gate, "status": args.status}, indent=2))
+    return 0
+
+def cmd_list_commands(args: argparse.Namespace) -> int:
+    print(json.dumps(COMMANDS, indent=2, ensure_ascii=False))
+    return 0
+
 def cmd_status(args: argparse.Namespace) -> int:
     state = load_state(_state_path(Path(args.workspace), args.id))
     print(json.dumps(state, indent=2, ensure_ascii=False))
@@ -112,6 +133,16 @@ def build_parser() -> argparse.ArgumentParser:
     f = sub.add_parser("final-release")
     f.add_argument("--id", required=True)
     f.set_defaults(func=cmd_final_release)
+
+    sg = sub.add_parser("set-gate")
+    sg.add_argument("--id", required=True)
+    sg.add_argument("--gate", required=True)
+    sg.add_argument("--status", required=True)
+    sg.add_argument("--notes")
+    sg.set_defaults(func=cmd_set_gate)
+
+    lc = sub.add_parser("list-commands")
+    lc.set_defaults(func=cmd_list_commands)
 
     st = sub.add_parser("status")
     st.add_argument("--id", required=True)
