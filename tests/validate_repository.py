@@ -115,3 +115,18 @@ if not (ROOT / "skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md").
 
 if not (ROOT / "skills/quality-gates/V5_COMPOSITION_STANDARD.md").is_file():
     fail("missing Career OS v5 composition standard")
+
+
+for rel in [
+    "AI-ENTRYPOINT.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "docs/AI-ONBOARDING.md",
+    "docs/AI-COMPATIBILITY.md",
+    ".github/copilot-instructions.md",
+    ".github/instructions/career-os.instructions.md",
+    ".github/prompts/career-os-change.prompt.md",
+    ".cursor/rules/career-os.mdc",
+]:
+    if not (ROOT / rel).is_file():
+        fail(f"missing AI interoperability entry point: {rel}")
