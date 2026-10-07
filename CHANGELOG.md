@@ -5,6 +5,12 @@ All material Career OS changes should be recorded here.
 ## Unreleased
 
 ### Added
+- Mandatory fixed one-page CV and cover-letter production standard with PASS/FAIL release controls.
+- Contact-row integrity rules for fully visible name, phone and email.
+- Page-balance QA to block giant empty lower regions and excessive top compression.
+- Mandatory post-export ATS text extraction and rendered visual inspection.
+
+### Added
 - Dedicated private Career OS repository.
 - Product-style repository architecture.
 - 16 specialist skill modules migrated from the Project Vault.
