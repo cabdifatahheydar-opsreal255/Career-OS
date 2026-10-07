@@ -25,6 +25,15 @@ All material Career OS changes should be recorded here.
 ## Unreleased
 
 ### Added
+- Provider-independent Career OS execution layer using `python -m career_os`.
+- Repeatable commands for new applications, CV audits, CV builds, cover letters, ATS checks, render QA and final release.
+- Machine-readable execution packets and local application state.
+- Deterministic final-release blocking unless hard gates pass.
+- Runtime gate updates and command discovery.
+- `.career-os/` privacy-safe runtime workspace excluded from Git.
+- Execution-layer unit tests.
+
+### Added
 - Professional profile / summary writing standard with rejected and preferred examples.
 - Profile regression checks to prevent keyword-dump summaries and status inflation.
 - Evidence-preservation and cross-version regression gate.
