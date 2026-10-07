@@ -1121,3 +1121,21 @@ The visual-design layer never changes facts, fit, chronology, qualification leve
 
 Design output remains subject to:
 ATS → Human Voice → Red Team → Artifact QA → Harvard-Level Success Gate → Final Release.
+
+# Mandatory CV & Cover Letter Production Standard
+
+For any application requiring a fixed one-page CV/resume and/or one-page cover letter, the Orchestrator MUST activate:
+
+`skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`
+
+Required production order:
+
+Evidence & Facts → Job Analysis → Chronology/Credibility → Content Strategy → ATS Mapping → Human Writing → Information Architecture → Design → One-Page Fit → ATS Extraction Test → Visual QA → PDF Release.
+
+The Orchestrator must not mark the package ready for Artifact QA until the one-page production standard is satisfied at content/layout-planning level.
+
+The Orchestrator must not treat “fits on one page” as equivalent to “passes one-page production quality.”
+
+A fixed one-page document with giant unused lower space, excessive compression, clipped contact information, weak hierarchy, or unreadable typography is BLOCKED.
+
+When the user requests a compact header, preserve the contact row as fully visible selectable text. Phone and email must never clip or wrap awkwardly.
