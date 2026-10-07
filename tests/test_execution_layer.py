@@ -49,6 +49,28 @@ class ExecutionLayerTests(unittest.TestCase):
             packet = Path(td) / "applications" / "demo" / "packets" / "build-cv.json"
             self.assertTrue(packet.exists())
 
+    def test_set_gate(self):
+        with tempfile.TemporaryDirectory() as td:
+            self.run_cli(
+                "--workspace", td,
+                "new-application",
+                "--id", "demo",
+                "--job-title", "Analyst",
+                "--employer", "Example Org",
+            )
+            result = self.run_cli(
+                "--workspace", td,
+                "set-gate",
+                "--id", "demo",
+                "--gate", "evidence_integrity",
+                "--status", "PASS",
+                "--notes", "Fixture evidence passed.",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            state = Path(td) / "applications" / "demo" / "state.json"
+            data = json.loads(state.read_text(encoding="utf-8"))
+            self.assertEqual(data["gates"]["evidence_integrity"]["status"], "PASS")
+
     def test_final_release_blocks_without_gates(self):
         with tempfile.TemporaryDirectory() as td:
             self.run_cli(
