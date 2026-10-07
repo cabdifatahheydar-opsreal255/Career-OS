@@ -1675,3 +1675,14 @@ Also confirm that the rendered artifacts preserve the evidence inventory approve
 
 A PDF that is visually correct but has lost strong source-backed evidence is not QA-passed.
 
+# Cover Letter Header QA
+
+For cover letters, verify:
+
+- opening behaves like a business letter rather than a duplicated CV header;
+- date, employer, subject and salutation are correctly placed;
+- phone/email do not clip or wrap awkwardly;
+- candidate contact details, if included, are readable and proportionate;
+- CV and cover letter share visual language without forced identical headers.
+
+Any broken email, clipped contact text, or oversized CV-style identity block is an Artifact QA failure.
