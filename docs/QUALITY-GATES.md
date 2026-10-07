@@ -153,3 +153,34 @@ Release is blocked by:
 - clipping or overflow;
 - poor final-section integrity;
 - unresolved critical correction request.
+
+## Fixed One-Page CV & Cover Letter Production Gate
+
+Applies whenever Application Strategy requires exactly one-page CV/resume and/or one-page cover letter.
+
+Required: **PASS on every applicable check.**
+
+Checks:
+- facts verified;
+- job match;
+- chronology;
+- credibility;
+- relevant keywords;
+- ATS structure;
+- Human Voice;
+- one-page requirement;
+- contact/header integrity;
+- typography;
+- alignment;
+- visual balance;
+- PDF text extraction;
+- no clipping/overflow;
+- final visual inspection;
+- CV/cover-letter consistency.
+
+Hard override:
+
+**One FAIL = no final PDF release.**
+
+Canonical standard:
+`skills/quality-gates/CV_COVER_LETTER_PRODUCTION_STANDARD.md`
