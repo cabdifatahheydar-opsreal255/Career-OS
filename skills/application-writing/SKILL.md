@@ -1542,3 +1542,24 @@ For a fixed one-page letter:
 - do not repeat long skill lists already visible in the CV.
 
 A cover letter with a large unused lower half fails visual-balance QA even if it is technically one page.
+
+# Cross-Document Evidence Integrity
+
+Specialist 08 must generate cover letters, statements, and application messages from the same locked Evidence Vault and Application Strategy used by the CV.
+
+Before handoff, run:
+
+- `skills/quality-gates/EVIDENCE_PRESERVATION_REGRESSION_GATE.md`
+- `skills/quality-gates/QUANTIFIED_CLAIM_VERIFICATION_GATE.md`
+- `skills/quality-gates/CROSS_DOCUMENT_CONSISTENCY_GATE.md`
+
+The cover letter may intentionally omit CV details, but it may not:
+- contradict dates;
+- change employment type;
+- change qualification status;
+- introduce unsupported metrics;
+- weaken the strongest role-specific evidence into generic claims;
+- claim a skill/responsibility absent from the locked evidence.
+
+The cover letter should complement the CV rather than duplicate it.
+
