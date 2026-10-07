@@ -81,6 +81,31 @@ Lock:
 
 ## 8. Build
 
+## 8.5 Evidence Density Map
+
+Before final wording, rank selected evidence by requirement criticality, directness, specificity, verification status, differentiation and document usefulness.
+
+Protect high-value Direct evidence from later compression.
+
+## 8.6 Profile & Hook Composition
+
+Compose:
+- professional profile as a short identity + evidence overview;
+- cover-letter opening as a role-specific evidence hook.
+
+Do not default to keyword inventories or "I am applying..." openings.
+
+## 8.7 Document Composition
+
+Apply the v5 Composition Standard:
+- left-aligned chronology by default;
+- evidence-led page budgeting;
+- controlled white space;
+- readable type;
+- distinct CV vs cover-letter architecture.
+
+
+
 Create:
 - CV/resume;
 - cover letter;
