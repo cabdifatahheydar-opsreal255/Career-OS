@@ -115,4 +115,22 @@ COMMANDS = {
         "produces": ["release decision"],
         "next_stage": "FINAL_RELEASE",
     },
+    "register-artifact": {
+        "owner": "Orchestrator",
+        "requires": ["generated artifact"],
+        "produces": ["registered runtime artifact"],
+        "next_stage": "CV_COMPOSED",
+    },
+    "set-gate": {
+        "owner": "Orchestrator",
+        "requires": ["specialist or deterministic gate result"],
+        "produces": ["updated gate state"],
+        "next_stage": "INTAKE",
+    },
+    "run-application": {
+        "owner": "Orchestrator",
+        "requires": ["application state"],
+        "produces": ["next valid action"],
+        "next_stage": "INTAKE",
+    },
 }
