@@ -2,6 +2,26 @@
 
 All material Career OS changes should be recorded here.
 
+## v5.0-draft
+
+### Added
+- Evidence Density Engine concept.
+- Professional Profile Composer.
+- Cover Letter Hook + Compression rules.
+- Left-aligned chronology presentation default.
+- Page Utilization Engine.
+- ATS evidence-in-context policy.
+- Cross-version regression as a mandatory release control.
+- Cross-document story consistency.
+- Privacy default excluding real candidate PII from repository storage.
+- Dedicated v5 composition specification and gate.
+
+### Changed
+- ATS scores are explicitly retrievability estimates, not employer scores or eligibility.
+- Newest document version is no longer assumed to be the best.
+- CV and cover-letter architecture are treated as separate products.
+- One-page layout is evaluated for intentional page usage, not merely page count.
+
 ## Unreleased
 
 ### Added
