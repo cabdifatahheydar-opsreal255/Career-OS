@@ -5,6 +5,8 @@ All material Career OS changes should be recorded here.
 ## Unreleased
 
 ### Added
+- Professional profile / summary writing standard with rejected and preferred examples.
+- Profile regression checks to prevent keyword-dump summaries and status inflation.
 - Evidence-preservation and cross-version regression gate.
 - Quantified-claim verification gate.
 - Cross-document consistency gate.
