@@ -550,3 +550,30 @@ Capture:
 Action verbs and transferable skills from the source documents are vocabulary only and never count as evidence.
 
 When a useful metric is missing, mark it missing; do not manufacture it from sample documents.
+
+# Quantified Claim Publication Rule
+
+The Evidence Investigator owns the canonical quantified-claim ledger.
+
+For every applicant-facing number, record:
+- exact statement;
+- value and unit;
+- source;
+- source location;
+- ownership;
+- evidence status;
+- contradiction status;
+- user confirmation status;
+- safe-to-publish decision.
+
+An existing CV is evidence, but an existing CV alone does not automatically promote a metric to VERIFIED.
+
+If a number is strategically valuable but not verified/user-confirmed, mark:
+`NEEDS_CLARIFICATION`
+
+Then either:
+- ask the user when material; or
+- remove the number from final applicant-facing content.
+
+Never allow a downstream specialist to introduce a number that is absent from the locked Evidence Vault.
+
