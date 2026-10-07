@@ -89,7 +89,19 @@ Create:
 - recruiter email/message;
 - other required artifacts.
 
-## 9. ATS
+## 9. Evidence Preservation & Regression
+
+Before optimization, compare the draft against the selected evidence inventory. After every substantive rewrite, compare Version N against Version N+1.
+
+Block any version that loses vacancy-critical evidence, changes material facts, or introduces unsupported claims.
+
+## 10. Quantified Claim Verification
+
+Verify every number, percentage, duration, count, volume, and quantified achievement against the locked Evidence Vault.
+
+Unsupported metrics do not proceed.
+
+## 11. ATS
 
 Test retrievability:
 - critical terms;
@@ -99,13 +111,17 @@ Test retrievability:
 - chronology;
 - plain-text extraction.
 
-## 10. Human Voice
+## 12. Human Voice
 
 Remove formulaic scaffolding while preserving facts.
 
 Target specificity, evidence density, natural rhythm, consistent vocabulary and restrained promotional language.
 
-## 11. Red Team
+## 13. Evidence Preservation Re-check
+
+After substantive Human Voice edits, rerun evidence preservation to ensure specificity was not lost.
+
+## 14. Red Team
 
 Review from:
 - ATS/search perspective;
@@ -114,13 +130,17 @@ Review from:
 - hiring-manager perspective;
 - domain perspective.
 
-## 12. Correction
+## 15. Cross-Document Consistency
+
+Compare CV, cover letter, application email, forms, and statements against the same locked evidence model. Omission may be acceptable; contradiction is not.
+
+## 16. Correction
 
 Route each defect to its root owner.
 
 Do not patch a downstream sentence when the underlying evidence or requirement model is wrong.
 
-## 13. Artifact QA
+## 17. Artifact QA
 
 Inspect the actual exported PDF/DOCX:
 - extraction;
@@ -133,26 +153,26 @@ Inspect the actual exported PDF/DOCX:
 - filename/version;
 - cross-document consistency.
 
-## 14. Positive Success Gate
+## 18. Positive Success Gate
 
 Confirm that the package actively meets the target quality standard, not merely that errors were removed.
 
-## 15. Final Release
+## 19. Final Release
 
 Binary decision:
 - RELEASE_APPROVED
 - RELEASE_BLOCKED
 
-## 16. Submission
+## 20. Submission
 
 Verify exact destination, attachments, version and transaction details.
 
 Ask for explicit user authorization.
 
-## 17. Freeze
+## 21. Freeze
 
 After confirmed submission, freeze the exact submitted artifact set.
 
-## 18. Interview & Learning
+## 22. Interview & Learning
 
 Prepare answers from the exact submitted application and update the system only from appropriately weighted outcome evidence.
