@@ -11,8 +11,6 @@ These files are private visual references selected for the Career OS design libr
 | `Dark Grey and White Simple Clean ATS Resume CV Document_20261006_201046_0000.pdf` | 88,082 | `4b2531ae7f64c94b951809f2d5a767c80f7ebf8594b648b4855b901bfcce064e` | `templates/cv/source-files/` |
 | `Minimalist White and Grey Professional Resume_20261006_201412_0000.pdf` | 91,360 | `d893e1b6375482e71e4633aac99109e0242f81ca780a63bda80fab5eb2ab8967` | `templates/cv/source-files/` |
 | `Modern Professional Designer Resume_20261006_200508_0000.pdf` | 76,194 | `4fb85e49c1f201f36d156706345b1c9972d85ac5869036a656dfa2e6843f54c6` | `templates/cv/source-files/` |
-| `63b38b5bac64075a73572db872f29878.jpg` | 192,411 | `65d68c61243e6da83c4091b6af9802770dfedda6ccece39a677e97e81bb451d7` | `templates/cv/references/` |
-| `709326fd91731aa29ef82cc78ddd64ee.jpg` | 222,495 | `a9065dc2eeaa8f45bddd4f63d271c75c67699c2c426a53abb8ccf4ca57f38d63` | `templates/cv/references/` |
 
 ## Status
 
@@ -32,3 +30,15 @@ These three additional CV references were uploaded during the migration and pres
 | `Simple Professional Accounting Executive CV Resume_20261006_200543_0000.pdf` | 235,309 | `e4e731ec732a1b9b1fcd1573846ebf732661d19d` |
 
 They should be treated as `VISUAL_EXAMPLE` sources, never as candidate evidence.
+
+
+## Canonical design-reference PDFs
+
+The two user-selected visual references are now preserved as PDFs generated from the exact original JPG uploads without recompressing the embedded images. These PDFs replace the earlier JPG integrity requirement.
+
+| File | Bytes | SHA-256 | Git blob SHA-1 |
+|---|---:|---|---|
+| `James_Carter_CV_Reference.pdf` | 266,993 | `a2fa191b77949be558f3525e57a56a62d739950ba2522dd086ba4c2f67f171a7` | `c4214d77bf1d94f1ba074105abe227cebeac2ac6` |
+| `Emma_Thompson_CV_Reference.pdf` | 304,598 | `6ed5902704c97a117b42b1d6c569df2beb820a4ce76de0069202d2e71efd3884` | `0845b18d62fd585c92f0d33ac51b595a7869e867` |
+
+These PDFs are `VISUAL_EXAMPLE` sources, never candidate evidence.
