@@ -1313,3 +1313,20 @@ They may not silently remove:
 
 If a smoother rewrite contains less proof, the rewrite fails even if the language sounds more natural.
 
+# Professional Profile / Summary Human Voice Rule
+
+For CV profiles and summaries, Specialist 10 MUST enforce:
+
+`skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md`
+
+Flag:
+- comma-separated fact inventories;
+- keyword dumps;
+- long strings of acronyms;
+- generic adjectives such as "dynamic", "exceptional", "results-driven", "highly accomplished", "passionate professional", or "proven track record" when they add no evidence;
+- repetitive "Experienced in..." constructions;
+- qualification/date detail that belongs in Education;
+- wording that strengthens volunteer/student/qualified status into employed/registered without evidence.
+
+Prefer connected prose that explains identity, setting, and two or three strong pieces of evidence.
+
