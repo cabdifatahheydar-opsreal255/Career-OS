@@ -1809,3 +1809,27 @@ If critical/high evidence disappears unintentionally, the new resume version is 
 All numeric claims must also pass:
 `skills/quality-gates/QUANTIFIED_CLAIM_VERIFICATION_GATE.md`
 
+# Professional Profile / Summary Standard
+
+Whenever a CV/resume includes a professional profile or summary, Specialist 07 MUST apply:
+
+`skills/quality-gates/PROFESSIONAL_PROFILE_SUMMARY_STANDARD.md`
+
+The profile is not a compressed CV and not a skills list.
+
+For one-page professional CVs, default to:
+- one paragraph;
+- approximately 40–65 words;
+- approximately 2–3 sentences;
+- professional identity first;
+- two or three connected vacancy-relevant strengths;
+- concrete working setting/context where useful.
+
+Do not lead with full education detail unless eligibility requires it.
+
+Keep volunteer, placement, internship, student and registration status exactly as supported by evidence.
+
+Do not use self-praising adjectives to replace evidence.
+
+The profile must read naturally aloud and must not duplicate the Core Skills section.
+
