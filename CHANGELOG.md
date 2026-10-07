@@ -24,6 +24,25 @@ All material Career OS changes should be recorded here.
 
 ## Unreleased
 
+### Added — v5.2 operational pipeline
+- Normalized evidence and vacancy ingestion.
+- Public vacancy source fetching with visible-text capture.
+- Deterministic Career OS fit scoring from explicit match classes.
+- Positioning ingestion.
+- Artifact registration.
+- Operational ATS retrievability scoring.
+- Cross-version protected-evidence and date regression checks.
+- LibreOffice PDF rendering adapter.
+- Poppler-based render-QA asset generation.
+- End-to-end next-action planner via `run-application`.
+- Runtime schemas for evidence, vacancy and positioning packets.
+- Expanded execution-layer tests.
+
+### Changed
+- AI packet creation no longer falsely marks a semantic stage as completed.
+- Artifact QA machine checks stop at PASS_WITH_WARNING until rendered pages are visually inspected.
+- Runtime gate statuses now include NOT_RUN explicitly.
+
 ### Added
 - Provider-independent Career OS execution layer using `python -m career_os`.
 - Repeatable commands for new applications, CV audits, CV builds, cover letters, ATS checks, render QA and final release.
