@@ -58,17 +58,18 @@ Repository validation workflow: **PASS**
 
 The former Vault was then reduced to its intended role as a project index.
 
-## Pending binary source migration
+## Binary source migration
 
-The original PDF/DOCX/JPG reference files are not yet stored in GitHub.
+The binary source migration is complete.
 
-Their exact filenames, byte sizes and SHA-256 hashes are recorded in:
+The required career-reference PDFs, CV source templates, and canonical visual design references are stored in the private repository and covered by the integrity workflow.
 
-- `reference_documents/UPLOAD_STATUS.md`
-- `reference_documents/SOURCE_MANIFEST.md`
-- `templates/cv/SOURCE_MANIFEST.md`
+The two original visual JPG references are preserved through canonical PDFs generated without recompressing the embedded original images:
 
-These files require a binary upload path. Do not mark the source-library migration fully complete until the binaries are uploaded and verified against the manifests.
+- `templates/cv/references/James_Carter_CV_Reference.pdf`
+- `templates/cv/references/Emma_Thompson_CV_Reference.pdf`
+
+The repository integrity workflow passes with the canonical source set.
 
 ## Data-loss protection
 
