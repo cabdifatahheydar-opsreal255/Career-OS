@@ -154,9 +154,18 @@ for rel in [
     "career_os/vacancy.py",
     "career_os/rendering.py",
     "career_os/planner.py",
+    "career_os/cover_letter.py",
 ]:
     if not (ROOT / rel).is_file():
         fail(f"missing operational-pipeline module: {rel}")
+
+for rel in [
+    "skills/quality-gates/COVER_LETTER_OPENING_HOOK_STANDARD.md",
+    "skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md",
+    "tests/test_cover_letter_gates.py",
+]:
+    if not (ROOT / rel).is_file():
+        fail(f"missing mandatory cover-letter review file: {rel}")
 
 
 for rel in [
@@ -169,3 +178,4 @@ for rel in [
         fail(f"missing operational schema: {rel}")
     with path.open(encoding="utf-8") as fh:
         json.load(fh)
+

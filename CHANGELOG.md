@@ -24,6 +24,14 @@ All material Career OS changes should be recorded here.
 
 ## Unreleased
 
+### Changed — mandatory cover-letter hook and business-letter reviews
+- Load current canonical rules and record an evidence/hook/layout preflight before writing.
+- Block generic application openings and CV identity headers without a documented explicit employer instruction or user override.
+- Separate truthful evidence of relevance from unresolved full-role eligibility.
+- Clarify that the production identity/contact header applies to CVs only.
+- Add specialist `review-cover-letter` packets and artifact-bound `cover_letter_hook` / `cover_letter_layout` release gates; edits/exports require fresh review.
+- Add regression coverage for absent/stale reviews and required review attestations. No real candidate information is stored in examples or tests.
+
 ### Added — v5.2 operational pipeline
 - Normalized evidence and vacancy ingestion.
 - Public vacancy source fetching with visible-text capture.
@@ -83,3 +91,4 @@ All material Career OS changes should be recorded here.
 - Upload the original binary reference documents and CV-template source files listed in the integrity manifests.
 - Add further automated date-integrity and artifact-extraction regression checks.
 - Add stable release tags after the first post-migration verification.
+

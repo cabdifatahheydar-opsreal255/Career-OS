@@ -1686,3 +1686,8 @@ For cover letters, verify:
 - CV and cover letter share visual language without forced identical headers.
 
 Any broken email, clipped contact text, or oversized CV-style identity block is an Artifact QA failure.
+
+# Mandatory cover-letter layout attestation
+
+For each final cover letter, apply `skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md` to the rendered first page. Record the layout, contact placement, clipping/readability result and source of any explicit exception. Only then record `cover_letter_layout` PASS for the current registered artifact. A text extraction or PDF export alone is not visual review. Edits or exports require fresh review. Route a generic or unsupported opening to Application Writing; both letter gates must pass before release.
+

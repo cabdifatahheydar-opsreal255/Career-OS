@@ -12,7 +12,9 @@ A one-page document must be **professionally composed**, not merely less than tw
 
 Career OS must never solve page fit by sacrificing truth, readability, chronology, ATS parsing, or visual balance.
 
-## Header rule
+## CV header rule
+
+The following identity/contact header applies to the CV only. Cover letters follow the business-letter structure below.
 
 Preferred:
 
@@ -60,7 +62,7 @@ The letter must add value beyond the CV:
 3. why this employer/role;
 4. contribution + closing.
 
-It must share the same visual family as the CV.
+It must share the same fonts and restrained visual accents as the CV, with its own business-letter architecture. Shared visual style is not permission to copy the CV header.
 
 ## Release
 
@@ -103,3 +105,4 @@ Contact details may be placed discreetly in the footer or signature area.
 
 Canonical rules:
 `skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`
+

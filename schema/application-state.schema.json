@@ -84,6 +84,11 @@
               "string",
               "null"
             ]
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Artifact fingerprint captured by a cover-letter specialist review."
           }
         },
         "additionalProperties": false
@@ -108,3 +113,4 @@
   },
   "additionalProperties": false
 }
+

@@ -75,10 +75,12 @@ Recent and relevant evidence normally has greater weight.
 
 A common structure:
 
-1. Why you are writing / role
+1. Evidence-led hook connecting the candidate to the specific role need (not a generic "I am applying" announcement)
 2. What you bring
 3. Why this role and organization
 4. Concise close / practical information if necessary
+
+The canonical cover-letter hook and business-letter header standards govern openings and layout. Employer-role identification may appear after the hook; a general reference structure does not override those standards.
 
 One page is a common professional benchmark when employer/market convention supports it.
 

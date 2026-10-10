@@ -212,3 +212,10 @@ CV, cover letter, application email, forms, and statements must agree on materia
 
 Acceptable omission is allowed.
 Contradiction is blocked.
+
+# Cover-letter hook and layout gates
+
+Before writing, Application Writing records the current repository revision and evidence/hook/layout preflight specified in its canonical skill. Before release, `cover_letter_hook` must pass the evidence-led first-two-sentence review, and `cover_letter_layout` must pass rendered business-letter review. Generic application announcements and copied CV identity headers fail unless explicitly overridden by employer/user instructions with a recorded source.
+
+Runtime PASS is a manual specialist attestation with review notes, bound to the registered letter's SHA-256. Packet creation does not pass either gate. Missing, undocumented or stale reviews block `final-release`; a new letter registration/export invalidates both. The runtime does not automatically assess persuasiveness or verify eligibility.
+

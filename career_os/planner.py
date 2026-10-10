@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, Dict
+from .cover_letter import COVER_LETTER_GATES, review_is_current
 
 def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> Dict[str, Any]:
     root = workspace / "applications" / application_id
@@ -23,6 +24,9 @@ def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> 
         return {"command": "build-cv", "reason": "CV artifact has not been registered."}
     if not state.get("artifacts", {}).get("cover_letter"):
         return {"command": "build-cover-letter", "reason": "Cover-letter artifact has not been registered."}
+    pending_letter_reviews = [g for g in COVER_LETTER_GATES if not review_is_current(state, g)]
+    if pending_letter_reviews:
+        return {"command": "review-cover-letter", "reason": "Current letter needs specialist review: " + ", ".join(pending_letter_reviews)}
     if state.get("gates", {}).get("ats", {}).get("status") != "PASS":
         return {"command": "run-ats", "reason": "ATS gate has not passed."}
     if state.get("gates", {}).get("human_voice", {}).get("status") != "PASS":
@@ -38,3 +42,4 @@ def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> 
     if state.get("gates", {}).get("final_release", {}).get("status") != "PASS":
         return {"command": "final-release", "reason": "Final Release has not passed."}
     return {"command": "ready-to-submit", "reason": "All release gates have passed. External submission still requires explicit user authorization."}
+
