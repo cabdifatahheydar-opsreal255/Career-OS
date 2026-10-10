@@ -64,7 +64,13 @@ COMMANDS = {
     "build-cover-letter": {
         "owner": "Application Writing Specialist",
         "requires": ["evidence", "vacancy", "positioning"],
-        "produces": ["cover-letter draft task packet"],
+        "produces": ["cover-letter draft task packet with required specialist pre-writing evidence/hook/layout checks"],
+        "next_stage": "COVER_LETTER_COMPOSED",
+    },
+    "review-cover-letter": {
+        "owner": "Application Writing Specialist + Artifact QA",
+        "requires": ["current cover-letter artifact", "locked evidence", "vacancy", "rendered page images"],
+        "produces": ["task packet requiring specialist hook and rendered business-letter layout reviews"],
         "next_stage": "COVER_LETTER_COMPOSED",
     },
     "review-human-voice": {
@@ -134,3 +140,4 @@ COMMANDS = {
         "next_stage": "INTAKE",
     },
 }
+

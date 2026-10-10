@@ -154,7 +154,9 @@ A section must not exist merely because "CVs normally have one."
 
 ---
 
-# 6. Identity & contact header standard
+# 6. CV identity & contact header standard
+
+This identity header is for the CV only. Cover letters use `COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`: business-letter fields first, candidate name in the closing and discreet contact details in the signature/footer. Never copy the CV header merely to match the package.
 
 The identity header must be fully visible, immediately readable, and ATS-safe.
 
@@ -342,7 +344,7 @@ A cover letter must not be a prose copy of the CV.
 Use four functional blocks:
 
 ## Opening
-Role + strongest qualification / positioning.
+Strongest relevant VERIFIED/USER_CONFIRMED evidence connected to the specific role need in the first 1–2 sentences. Apply `COVER_LETTER_OPENING_HOOK_STANDARD.md`; generic application announcements fail without a documented explicit employer/user exception. Relevant midwifery or transferable experience does not establish full nursing-role eligibility.
 
 ## Evidence
 One or two strongest examples proving direct fit.
@@ -366,13 +368,15 @@ The CV and cover letter must look like one application package.
 Use:
 
 - same font family;
-- same candidate-name treatment;
-- same contact row;
+- compatible typography, with candidate identity at the CV top and cover-letter closing;
+- matching contact values where included, without forcing the CV contact row onto the letter;
 - same accent/divider logic;
 - same margin family;
 - compatible typography hierarchy.
 
 Do not make the two documents look like unrelated templates.
+
+Matching fonts, accents and margins does not require matching top-of-page structure. The hook and business-letter header standards control cover letters when a general visual-family instruction conflicts.
 
 ---
 
@@ -480,3 +484,4 @@ This standard is enforced by:
 - Career OS Orchestrator
 
 Artifact QA and Final Release may block a document that is truthful and ATS-readable if it is visibly unbalanced, over-compressed, under-filled, or poorly composed.
+

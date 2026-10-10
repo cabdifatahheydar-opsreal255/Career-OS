@@ -2,7 +2,7 @@
 
 ## Status
 
-**MANDATORY** for cover letters unless employer instructions require a different opening.
+**MANDATORY** for cover letters. Exceptions require an explicit employer instruction or explicit user override recorded with its source and affected rule. General market/formality preferences are not exceptions.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ Career OS must not default to generic openings such as:
 - "Please accept my application for..."
 - "I am excited to apply for..."
 
-These phrases may appear later if needed for clarity, but they should not consume the opening sentence by default.
+These phrases may appear later if needed for clarity; they fail the opening check without a documented explicit exception. Equivalent generic application announcements also fail, even when worded differently.
 
 ---
 
@@ -40,12 +40,12 @@ Typical patterns:
 
 # 2. Hook requirements
 
-The first 1–2 sentences should:
+The first 1–2 sentences MUST:
 
 - be specific to the vacancy;
 - use only VERIFIED or USER_CONFIRMED evidence;
 - show the candidate's professional identity;
-- surface the strongest Direct evidence;
+- surface the strongest relevant Direct evidence available (or accurately describe relevant transferable evidence when no Direct evidence exists);
 - avoid empty praise;
 - avoid exaggerated claims;
 - avoid repeating the job title as the only content;
@@ -72,10 +72,12 @@ Do not open with education dates or a long qualification inventory unless eligib
 If the opening could fit hundreds of unrelated applicants, rewrite it.
 
 Weak:
-> I am applying for the Qualified Nurse position at YouthLink.
+> I am applying for the Qualified Nurse position at Example Organisation.
 
 Stronger:
-> Providing outpatient, maternal and nutrition care in both hospital and IDP-outreach settings has given me practical experience that closely matches YouthLink's Qualified Nurse role.
+> Supporting women through antenatal care, delivery and postnatal recovery has given me practical maternal-care experience relevant to Example Organisation's mobile health programme.
+
+This is a fictional illustration, not candidate evidence. Never import its duties into an application. A midwifery graduate must not be relabelled a qualified nurse without verified authority; relevance to maternal care does not establish every nursing-role requirement. Do not add outreach, nutrition or independent clinical duties merely because the vacancy mentions them.
 
 ---
 
@@ -110,6 +112,10 @@ Do not turn the letter into a prose copy of the CV.
 
 # 7. Release check
 
+Before composition, record: repository revision, vacancy need/source, accurate identity, strongest claim IDs with VERIFIED/USER_CONFIRMED status, unresolved eligibility gaps, proposed first two sentences and any explicit exception. Missing evidence blocks release, not the creation of a labelled internal draft.
+
+Reviewer must inspect the actual first two sentences, trace factual claims to the locked evidence, and record the result and reason. An adjective such as "qualified" or "experienced" is not proof. No guarantee of impressing a reader or receiving an interview is permitted.
+
 PASS when:
 - opening is role-specific;
 - candidate identity is clear;
@@ -125,3 +131,6 @@ BLOCK when:
 - applicant status is inflated;
 - motivation is fabricated;
 - the hook introduces unsupported metrics or responsibilities.
+
+Runtime gate: `cover_letter_hook`. PASS requires a substantive specialist review note and the current artifact fingerprint; a task packet or keyword match alone is never PASS. Review again after any letter edit or export.
+

@@ -255,3 +255,17 @@ This separation prevents a language model from silently bypassing hard system co
 `.career-os/` is ignored by Git.
 
 It may contain candidate PII and must remain outside repository commits unless the user explicitly authorizes storage.
+
+# Cover-letter review enforcement
+
+`build-cover-letter` packets include required pre-writing evidence, hook and layout checks. `review-cover-letter --id APP` produces specialist review instructions, not an automatic PASS. The planner selects this review when a registered letter lacks current reviews.
+
+After checking the first two sentences against locked evidence and inspecting the rendered first page, record each result:
+
+```sh
+python -m career_os --workspace /path/to/runtime set-gate --id APP --gate cover_letter_hook --status PASS --notes 'Reviewed opening against claim IDs C1/C2 and need R1; truthful evidence-led hook, no qualification inflation.'
+python -m career_os --workspace /path/to/runtime set-gate --id APP --gate cover_letter_layout --status PASS --notes 'Inspected rendered page 1: date, recipient, subject and salutation precede hook; candidate name/contact in signature, no CV header.'
+```
+
+These are illustrative notes, not review evidence to copy unexamined. Use BLOCKED and concrete correction notes when a check fails. PASS requires an existing registered letter and nonempty review notes. Its SHA-256 is captured automatically. `final-release` checks both reviews against the current artifact when a cover letter is present. Re-registration/export resets both; in-place edits invalidate their fingerprints. Applications without a cover letter do not acquire these two additional gates. This enforces recorded specialist review, not automatic language-quality judgment.
+

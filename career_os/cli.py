@@ -9,6 +9,7 @@ from typing import Any, Dict, Optional
 from .ats import score_ats
 from .compare import compare_text
 from .contracts import COMMANDS
+from .cover_letter import COVER_LETTER_GATES, fingerprint, invalidate_reviews, review_is_current
 from .io_utils import copy_json, extract_text, read_json, write_json
 from .packets import make_packet
 from .planner import next_action
@@ -76,6 +77,7 @@ def _register_file(
     if kind == "cv":
         advance_stage(state, "CV_COMPOSED", "cv_registered")
     elif kind == "cover_letter":
+        invalidate_reviews(state)
         advance_stage(state, "COVER_LETTER_COMPOSED", "cover_letter_registered")
     return target
 
@@ -310,6 +312,8 @@ def cmd_render_pdf(args: argparse.Namespace) -> int:
     output_dir = _app_root(workspace, args.id) / "renders"
     pdf = render_pdf(Path(args.artifact), output_dir)
     state.setdefault("artifacts", {})[args.kind] = str(pdf)
+    if args.kind == "cover_letter":
+        invalidate_reviews(state)
     record_event(state, "pdf_rendered", kind=args.kind, path=str(pdf))
     advance_stage(state, "RENDER", "pdf_rendered")
     save_state(state_path, state)
@@ -371,6 +375,8 @@ def cmd_final_release(args: argparse.Namespace) -> int:
         "success_gate",
     ]
     missing = [g for g in hard_gates if state.get("gates", {}).get(g, {}).get("status") != "PASS"]
+    if state.get("artifacts", {}).get("cover_letter"):
+        missing.extend(g for g in COVER_LETTER_GATES if not review_is_current(state, g))
     if missing:
         set_gate(state, "final_release", "BLOCKED", "Missing PASS: " + ", ".join(missing))
         state["release_status"] = "RELEASE_BLOCKED"
@@ -390,7 +396,19 @@ def cmd_set_gate(args: argparse.Namespace) -> int:
     state_path, state = _load_app(workspace, args.id)
     if args.status not in GATE_STATUSES:
         raise SystemExit(f"Invalid gate status: {args.status}")
+    digest = None
+    if args.gate in COVER_LETTER_GATES and args.status == "PASS":
+        if not (args.notes or "").strip():
+            raise SystemExit("Cover-letter PASS requires substantive specialist review notes; packet creation is not review.")
+        digest = fingerprint(state)
+        if digest is None:
+            raise SystemExit("Cover-letter PASS requires a registered, existing letter artifact.")
     set_gate(state, args.gate, args.status, args.notes)
+    if digest:
+        state["gates"][args.gate]["artifact_sha256"] = digest
+    if args.gate in COVER_LETTER_GATES:
+        set_gate(state, "final_release", "NOT_RUN", "Cover-letter review updated; run final-release again.")
+        state["release_status"] = "NOT_READY"
     record_event(state, "gate_updated", gate=args.gate, status=args.status)
     save_state(state_path, state)
     print(json.dumps({"gate": args.gate, "status": args.status}, indent=2))
@@ -489,6 +507,7 @@ def build_parser() -> argparse.ArgumentParser:
         "audit-cv",
         "build-cv",
         "build-cover-letter",
+        "review-cover-letter",
         "review-human-voice",
         "cross-document-check",
         "success-gate",
@@ -559,3 +578,4 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     return args.func(args)
+

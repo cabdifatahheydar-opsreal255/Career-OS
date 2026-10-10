@@ -1535,3 +1535,12 @@ Release is BLOCKED when:
 
 The newest version is not automatically the best version. Release the strongest compliant version, not simply the latest one.
 
+
+# Mandatory cover-letter release reviews
+
+Whenever the package contains a cover letter, require separate PASS results for:
+- `cover_letter_hook` against `skills/quality-gates/COVER_LETTER_OPENING_HOOK_STANDARD.md`;
+- `cover_letter_layout` against `skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`.
+
+Check the actual first two sentences against evidence and the rendered first page against business-letter architecture. A generic opening or CV-style candidate header is BLOCKED unless an explicit employer instruction or user override is documented. Do not treat an impressive-sounding hook as proof of all eligibility requirements. A packet, PDF export, aggregate score or undocumented PASS is insufficient. Reviews must refer to the current artifact; edits and exports require fresh reviews. The execution layer binds manual specialist attestations to artifact SHA-256; it does not automatically judge writing quality.
+

@@ -451,22 +451,29 @@ Do not force one universal structure.
 
 ## Step 7 — Opening Strategy
 
-Avoid default filler.
+Before writing any cover-letter prose, read both canonical standards:
+- `skills/quality-gates/COVER_LETTER_OPENING_HOOK_STANDARD.md`
+- `skills/quality-gates/COVER_LETTER_HEADER_BUSINESS_STRUCTURE_STANDARD.md`
 
-Flag by default:
+Record a pre-writing check with: loaded repository revision, target role need and source, strongest VERIFIED/USER_CONFIRMED claim IDs, accurate professional identity, unresolved eligibility gaps, proposed first two sentences, and business-letter layout. If evidence is missing, ask for it or retain a clearly marked internal draft; never invent an impressive claim. A generated task packet is not a completed check.
+
+The first 1–2 sentences MUST earn attention with the strongest relevant evidence and connect it to the employer's need. Show suitability through facts; do not announce that the candidate is qualified when degree equivalence, registration, experience or other mandatory requirements remain unresolved.
+
+BLOCK these opening defaults:
+- "I am applying for..."
+- "I am writing to apply for..."
 - "I am writing to express my interest..."
 - "I am excited to apply..."
 - "I am thrilled to submit my application..."
 - "Please accept my application..."
 
-These are not forbidden if market/formality requires them, but a more specific opening is preferred.
+Market/formality alone is not an exception. Only an explicit employer instruction or explicit user override may change this rule; record the exact instruction, source and affected rule. A role-identification sentence may appear later if useful.
 
-Opening should normally connect:
-- role;
-- strongest fit;
-- credible reason for interest.
+Use: relevant evidence → capability → specific role need. Avoid a qualification/date inventory, empty self-praise and invented admiration. Test whether the opening could be pasted into an unrelated application; if so, rewrite it.
 
-Do not start with unverified admiration.
+Use Date → Employer/contact → Organization/location if useful → Subject → Salutation → Hook. Put candidate name in the closing and necessary contact details discreetly in the signature/footer. Do not place a CV-style candidate name/title/address/location/contact block above the letter body. Shared fonts and accents do not require shared headers.
+
+Before handoff, record separate hook and rendered-layout review results using the two canonical standards. Either failure blocks release; rewriting the letter requires fresh reviews.
 
 ---
 
@@ -1526,15 +1533,15 @@ The cover letter must not simply rewrite the CV into paragraphs.
 
 Use four functional blocks:
 
-1. opening: role + strongest qualification;
+1. opening: strongest relevant VERIFIED/USER_CONFIRMED evidence connected to the specific role need, under the mandatory hook standard;
 2. evidence: one or two strongest role-specific examples;
 3. why this employer/role: concrete vacancy/organization connection;
 4. closing: contribution + interview invitation/availability.
 
 For a fixed one-page letter:
 
-- use the same visual family as the CV;
-- preserve the same contact details;
+- use the CV's fonts and restrained visual accents with separate business-letter architecture;
+- preserve matching contact values where included; place candidate name/contact in closing or a discreet footer, not a copied CV header;
 - maintain readable typography and margins;
 - avoid compressing all text into the upper half;
 - use the full page intentionally without padding with filler;
@@ -1598,3 +1605,4 @@ Date → Hiring contact/employer → Organization/location → Subject → Salut
 Do not copy the CV identity header onto the top of the cover letter by default.
 
 Candidate contact information may appear discreetly in the footer or signature area. The CV and cover letter should share a visual family without requiring identical top-of-page architecture.
+
