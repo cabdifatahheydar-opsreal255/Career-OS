@@ -1,3 +1,7 @@
+# French reference pack — 2026-10-14
+
+Added French source provenance and writing/design guidance, conservative preflight checks, and 14 sanitized regression scenarios. Checks flag reversed dates, repeated experience/profile content, software placeholders, and reviewer-confirmed role mismatches. Standalone CLI; no new dependencies or gate changes.
+
 # Changelog
 
 All material Career OS changes should be recorded here.

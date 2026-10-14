@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "avif_included": false,
+  "sources": [
+    {
+      "filename": "CV Professionnel Auditrice Curriculum Vitae Moderne Beige Vert_20261012_112848_0000.pdf",
+      "sha256": "d2d5ce2cdd081316457a0d529ceab82300190cf943d2b2952cf700822a2c5bfd",
+      "pages": 4,
+      "kind": "design_and_error_reference",
+      "candidate_evidence": false,
+      "limitations": [
+        "Fictional template examples; do not import identities or claims"
+      ]
+    },
+    {
+      "filename": "CV ats simple noir et blanc_20261012_111149_0000.pdf",
+      "sha256": "c98be2e7d3422e83ab63f49cfba376c0da1ea4c8a2d5003e4d00d8c869db247f",
+      "pages": 1,
+      "kind": "design_and_error_reference",
+      "candidate_evidence": false,
+      "limitations": [
+        "Fictional template examples; do not import identities or claims"
+      ]
+    },
+    {
+      "filename": "Cambridge_CV_et_candidatures_Francais.pdf",
+      "sha256": "221c10407c93c735ff4a909e5d2cf83312f87cf528a587c5fb742dfd5a017bf0",
+      "pages": 84,
+      "kind": "writing_reference",
+      "candidate_evidence": false,
+      "limitations": [
+        "Unofficial French translation; UK guide, 2017; not current French legal guidance"
+      ]
+    },
+    {
+      "filename": "Noir et Blanc Moderne sans photo ATS CV_20261012_111215_0000.pdf",
+      "sha256": "df43a06d8905d35a20d69e93e0ef3c62702a10bf5a5145edf352748e3ed4a604",
+      "pages": 1,
+      "kind": "design_and_error_reference",
+      "candidate_evidence": false,
+      "limitations": [
+        "Fictional template examples; do not import identities or claims"
+      ]
+    }
+  ]
+}

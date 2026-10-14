@@ -1,0 +1,254 @@
+[
+  {
+    "name": "reversed_extracted_years",
+    "input": {
+      "text": "Expérience de 2029 à 2018. Formation de 2013 à 2009.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-DATE-01"
+    ]
+  },
+  {
+    "name": "reversed_structured_months",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Fictive",
+          "start": "mars 2023",
+          "end": "février 2023"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-DATE-01"
+    ]
+  },
+  {
+    "name": "duplicate_jobs",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        },
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-DUP-01"
+    ]
+  },
+  {
+    "name": "repeated_profile",
+    "input": {
+      "text": "Je contribue à la préparation des rapports et à la coordination des activités de mon équipe. JE CONTRIBUE À LA PRÉPARATION DES RAPPORTS ET À LA COORDINATION DES ACTIVITÉS DE MON ÉQUIPE.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-TEXT-01"
+    ]
+  },
+  {
+    "name": "numbered_software",
+    "input": {
+      "text": "Compétences : Logiciel 01, Logiciel 02.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-PLACEHOLDER-01"
+    ]
+  },
+  {
+    "name": "named_placeholder",
+    "input": {
+      "text": "Utilisation de nom du logiciel.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-PLACEHOLDER-01"
+    ]
+  },
+  {
+    "name": "title_profile_mismatch",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "mismatch"
+    },
+    "expected_codes": [
+      "FR-ALIGN-01"
+    ]
+  },
+  {
+    "name": "unknown_dates",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Fictive",
+          "start": "",
+          "end": "inconnue"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": [
+      "FR-DATE-REVIEW"
+    ]
+  },
+  {
+    "name": "clean",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": []
+  },
+  {
+    "name": "explained_transition",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "transition_explained"
+    },
+    "expected_codes": []
+  },
+  {
+    "name": "distinct_periods",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        },
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2023",
+          "end": "2024"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": []
+  },
+  {
+    "name": "same_year_precision",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Fictive",
+          "start": "12/2020",
+          "end": "2020"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": []
+  },
+  {
+    "name": "ongoing",
+    "input": {
+      "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Fictive",
+          "start": "2020",
+          "end": "à ce jour"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": []
+  },
+  {
+    "name": "short_headings",
+    "input": {
+      "text": "Formation. Formation. Excel et C++.",
+      "experiences": [
+        {
+          "role": "Analyste",
+          "employer": "Entreprise fictive",
+          "start": "2020",
+          "end": "2022"
+        }
+      ],
+      "role_alignment_review": "aligned"
+    },
+    "expected_codes": []
+  }
+]
