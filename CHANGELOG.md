@@ -1,3 +1,9 @@
+## French CV style sources — 2026-10-14
+
+- Added four original user-supplied PDF style references, FR-S01 through FR-S04, under templates/cv/fr/.
+- Added a French selection/adaptation guide and source hashes; linked the template and canonical design indexes.
+- Marked all files as visual examples only, with known content/layout defects documented. No runtime behavior changes.
+
 ## French workflow integration — 2026-10-14
 
 - Automatically check explicitly French CVs on registration/export and generate review reports/packets.

@@ -42,3 +42,7 @@ The two user-selected visual references are now preserved as PDFs generated from
 | `Emma_Thompson_CV_Reference.pdf` | 304,598 | `6ed5902704c97a117b42b1d6c569df2beb820a4ce76de0069202d2e71efd3884` | `0845b18d62fd585c92f0d33ac51b595a7869e867` |
 
 These PDFs are `VISUAL_EXAMPLE` sources, never candidate evidence.
+
+## French style references — 14 October 2026
+
+Four user-uploaded PDFs are stored unchanged under `templates/cv/fr/`. See [the style catalog](fr/README.md) and [integrity manifest](fr/sources.json) for original filenames, byte lengths, SHA-256 and Git blob SHA-1 values. Classification: `VISUAL_EXAMPLE`; never candidate evidence.
