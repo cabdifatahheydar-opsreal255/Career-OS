@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from . import french_workflow
 from .ats import score_ats
 from .compare import compare_text
 from .contracts import COMMANDS
@@ -76,6 +77,8 @@ def _register_file(
     record_event(state, "artifact_registered", kind=kind, path=str(target))
     if kind == "cv":
         advance_stage(state, "CV_COMPOSED", "cv_registered")
+        if state.get("document_language") == "fr":
+            french_workflow.run_checks(workspace, application_id, state)
     elif kind == "cover_letter":
         invalidate_reviews(state)
         advance_stage(state, "COVER_LETTER_COMPOSED", "cover_letter_registered")
@@ -94,6 +97,7 @@ def cmd_new_application(args: argparse.Namespace) -> int:
     state["application_id"] = args.id
     state["job_title"] = args.job_title
     state["employer"] = args.employer
+    state["document_language"] = getattr(args, "language", None)
     path = _state_path(workspace, args.id)
     if path.exists() and not args.force:
         raise SystemExit(f"Application already exists: {path}. Use --force to replace it.")
@@ -237,10 +241,22 @@ def cmd_set_positioning(args: argparse.Namespace) -> int:
 def cmd_register_artifact(args: argparse.Namespace) -> int:
     workspace = Path(args.workspace)
     state_path, state = _load_app(workspace, args.id)
+    if getattr(args, "language", None) == "fr":
+        state["document_language"] = "fr"
     target = _register_file(workspace, args.id, state, args.kind, Path(args.path))
     save_state(state_path, state)
     print(target)
     return 0
+
+
+def cmd_review_french_cv(args: argparse.Namespace) -> int:
+    workspace = Path(args.workspace)
+    state_path, state = _load_app(workspace, args.id)
+    state["document_language"] = "fr"
+    result = french_workflow.run_checks(workspace, args.id, state)
+    save_state(state_path, state)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 2 if result["status"] == "BLOCKED" else 0
 
 
 def cmd_run_ats(args: argparse.Namespace) -> int:
@@ -314,6 +330,8 @@ def cmd_render_pdf(args: argparse.Namespace) -> int:
     state.setdefault("artifacts", {})[args.kind] = str(pdf)
     if args.kind == "cover_letter":
         invalidate_reviews(state)
+    if args.kind == "cv" and state.get("document_language") == "fr":
+        french_workflow.run_checks(workspace, args.id, state)
     record_event(state, "pdf_rendered", kind=args.kind, path=str(pdf))
     advance_stage(state, "RENDER", "pdf_rendered")
     save_state(state_path, state)
@@ -377,6 +395,8 @@ def cmd_final_release(args: argparse.Namespace) -> int:
     missing = [g for g in hard_gates if state.get("gates", {}).get(g, {}).get("status") != "PASS"]
     if state.get("artifacts", {}).get("cover_letter"):
         missing.extend(g for g in COVER_LETTER_GATES if not review_is_current(state, g))
+    if state.get("document_language") == "fr" and not french_workflow.review_is_current(state):
+        missing.append(french_workflow.GATE)
     if missing:
         set_gate(state, "final_release", "BLOCKED", "Missing PASS: " + ", ".join(missing))
         state["release_status"] = "RELEASE_BLOCKED"
@@ -397,6 +417,17 @@ def cmd_set_gate(args: argparse.Namespace) -> int:
     if args.status not in GATE_STATUSES:
         raise SystemExit(f"Invalid gate status: {args.status}")
     digest = None
+    if args.gate == french_workflow.GATE:
+        state["document_language"] = "fr"
+        if args.status == "PASS":
+            if not (args.notes or "").strip():
+                raise SystemExit("French CV PASS requires substantive specialist review notes.")
+            report = french_workflow.check_artifact(state)
+            if report["status"] == "BLOCKED":
+                french_workflow.run_checks(workspace, args.id, state)
+                save_state(state_path, state)
+                raise SystemExit("French CV has extraction or deterministic errors; correct the artifact before PASS.")
+            digest = report["artifact_sha256"]
     if args.gate in COVER_LETTER_GATES and args.status == "PASS":
         if not (args.notes or "").strip():
             raise SystemExit("Cover-letter PASS requires substantive specialist review notes; packet creation is not review.")
@@ -406,8 +437,8 @@ def cmd_set_gate(args: argparse.Namespace) -> int:
     set_gate(state, args.gate, args.status, args.notes)
     if digest:
         state["gates"][args.gate]["artifact_sha256"] = digest
-    if args.gate in COVER_LETTER_GATES:
-        set_gate(state, "final_release", "NOT_RUN", "Cover-letter review updated; run final-release again.")
+    if args.gate in COVER_LETTER_GATES or args.gate == french_workflow.GATE:
+        set_gate(state, "final_release", "NOT_RUN", "Artifact review updated; run final-release again.")
         state["release_status"] = "NOT_READY"
     record_event(state, "gate_updated", gate=args.gate, status=args.status)
     save_state(state_path, state)
@@ -423,6 +454,7 @@ def cmd_run_application(args: argparse.Namespace) -> int:
     record_event(state, "pipeline_planned", next_command=action["command"])
     if args.create_packet and action["command"] in COMMANDS and action["command"] not in {
         "new-application",
+        "review-french-cv",
         "ingest-evidence",
         "fetch-vacancy",
         "ingest-vacancy",
@@ -474,6 +506,7 @@ def build_parser() -> argparse.ArgumentParser:
     n.add_argument("--job-title", required=True)
     n.add_argument("--employer", required=True)
     n.add_argument("--force", action="store_true")
+    n.add_argument("--language", choices=["fr"])
     n.set_defaults(func=cmd_new_application)
 
     ie = sub.add_parser("ingest-evidence")
@@ -521,7 +554,12 @@ def build_parser() -> argparse.ArgumentParser:
     ra.add_argument("--id", required=True)
     ra.add_argument("--kind", required=True, choices=["cv", "cover_letter", "application_email", "other"])
     ra.add_argument("--path", required=True)
+    ra.add_argument("--language", choices=["fr"])
     ra.set_defaults(func=cmd_register_artifact)
+
+    fr = sub.add_parser("review-french-cv")
+    fr.add_argument("--id", required=True)
+    fr.set_defaults(func=cmd_review_french_cv)
 
     ats = sub.add_parser("run-ats")
     ats.add_argument("--id", required=True)
@@ -578,4 +616,5 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     return args.func(args)
+
 

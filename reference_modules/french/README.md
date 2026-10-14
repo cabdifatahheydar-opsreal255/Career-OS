@@ -21,7 +21,7 @@ python -m unittest discover -s tests -p 'test_french_review.py'
 
 The command accepts a JSON object with `text` (string), `experiences` (list of objects with `role`, `employer`, `start`, `end` strings), and optional `role_alignment_review` (`not_reviewed`, `aligned`, `mismatch`, `transition_explained`). Unknown dates remain unknown; do not fill them from a template. Dates support years, MM/YYYY, ISO dates, French month/year and common current-role markers. See the tests for fictional inputs.
 
-Exit 2 means detected errors, exit 1 means invalid input, exit 0 means no deterministic errors. `REVIEW_REQUIRED` still requires specialist review. A clean result never grants final release or certifies ATS compatibility. Output includes the exact input fingerprint and coverage; rerun after every edit. This additive command does not change existing release gates.
+Exit 2 means detected errors, exit 1 means invalid input, exit 0 means no deterministic errors. `REVIEW_REQUIRED` still requires specialist review. A clean result never grants final release or certifies ATS compatibility. Output includes the exact input fingerprint and coverage; rerun after every edit. The standalone command never sets gates. The integrated workflow below adds an artifact-bound French CV review gate for applications marked `fr`.
 
 ## Integration into specialist work
 
@@ -31,4 +31,24 @@ The four example pages in the multi-design PDF are separate candidates, not one 
 
 ## Scope and remaining work
 
-This release provides reference guidance, source provenance, deterministic checks and regression tests. Layout specifications are not executable DOCX/PDF templates. Semantic role fit, truth verification and visual inspection remain specialist tasks. It does not fix the separate stale-CV-release defect or replace the existing ATS scorer; those require dedicated changes and integration tests.
+This release provides reference guidance, source provenance, deterministic checks and regression tests. Layout specifications are not executable DOCX/PDF templates. Semantic role fit, truth verification and visual inspection remain specialist tasks. French CV approvals are now invalidated on registration/export and checked against current file bytes at final release. Other languages and existing ATS scoring are unchanged.
+
+
+## Automatic document workflow
+
+Choose French when creating an application or registering its CV:
+
+```sh
+python -m career_os new-application --id demo --job-title Analyste --employer Exemple --language fr
+python -m career_os register-artifact --id demo --kind cv --path cv.pdf
+# For an existing application, add --language fr to register-artifact.
+python -m career_os review-french-cv --id demo
+```
+
+Registration and PDF export automatically extract text, save `reports/french-cv.json`, create `packets/review-french-cv.json`, and invalidate previous French review/final release. Registration succeeds when the file is stored, even if its report is blocked; inspect the report and state. `review-french-cv` returns 2 for blocked preflight and 0 when human review may proceed. The planner routes pending or stale French reviews to this command.
+
+Supported extraction: PDF (Poppler `pdftotext` required), DOCX and existing text formats. Unreadable, empty, corrupt or unsupported files produce a blocked report. Images need OCR outside this command. There is no new web upload screen.
+
+Automated text checks do not infer structured job records. Review chronology, duplicate jobs, role alignment and rendered layout against the source. The standalone JSON checker can additionally check normalized experience records. After the specialists actually complete their review, record substantive notes with `set-gate --id demo --gate french_cv --status PASS --notes "<completed review findings>"`. PASS is refused for deterministic/extraction errors; it binds the review to the current CV bytes. Final release still requires every other mandatory gate.
+
+Existing applications retain their behavior until explicitly marked French. Language is never guessed from names or nationality.

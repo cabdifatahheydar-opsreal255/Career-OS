@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, Dict
+from . import french_workflow
 from .cover_letter import COVER_LETTER_GATES, review_is_current
 
 def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> Dict[str, Any]:
@@ -22,6 +23,8 @@ def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> 
         return {"command": "set-positioning", "reason": "Application positioning is not locked."}
     if not state.get("artifacts", {}).get("cv"):
         return {"command": "build-cv", "reason": "CV artifact has not been registered."}
+    if state.get("document_language") == "fr" and not french_workflow.review_is_current(state):
+        return {"command": "review-french-cv", "reason": "Current French CV needs preflight corrections and specialist review."}
     if not state.get("artifacts", {}).get("cover_letter"):
         return {"command": "build-cover-letter", "reason": "Cover-letter artifact has not been registered."}
     pending_letter_reviews = [g for g in COVER_LETTER_GATES if not review_is_current(state, g)]
@@ -42,4 +45,5 @@ def next_action(workspace: Path, application_id: str, state: Dict[str, Any]) -> 
     if state.get("gates", {}).get("final_release", {}).get("status") != "PASS":
         return {"command": "final-release", "reason": "Final Release has not passed."}
     return {"command": "ready-to-submit", "reason": "All release gates have passed. External submission still requires explicit user authorization."}
+
 

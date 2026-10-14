@@ -269,3 +269,8 @@ python -m career_os --workspace /path/to/runtime set-gate --id APP --gate cover_
 
 These are illustrative notes, not review evidence to copy unexamined. Use BLOCKED and concrete correction notes when a check fails. PASS requires an existing registered letter and nonempty review notes. Its SHA-256 is captured automatically. `final-release` checks both reviews against the current artifact when a cover letter is present. Re-registration/export resets both; in-place edits invalidate their fingerprints. Applications without a cover letter do not acquire these two additional gates. This enforces recorded specialist review, not automatic language-quality judgment.
 
+
+
+## French CV workflow
+
+Use `--language fr` with `new-application` or `register-artifact` to enable automatic French preflight and current-artifact specialist review. See `reference_modules/french/README.md` for registration, reports, review attestations and release behavior. `review-french-cv --id <id>` reruns the checks without granting approval.
