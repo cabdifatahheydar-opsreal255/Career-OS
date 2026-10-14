@@ -525,3 +525,7 @@ When explicitly requested and readable:
 The contact row must never clip, hide, overlap, or wrap the email unnaturally.
 
 For fixed one-page artifacts, visual balance is mandatory. The layout must not compress content into the upper half while leaving a large unused lower region. White space should be intentional and distributed, not accidental.
+
+# Références françaises FR-S01 à FR-S04
+
+Voir le [catalogue des styles français](../templates/cv/fr/README.md) : FR-S01 Auditrice vert sauge, FR-S02 Professionnel sable, FR-S03 Moderne beige et taupe, FR-S04 Formel ardoise. Utiliser ces identifiants pour sélectionner une inspiration visuelle, puis appliquer les règles de composition, de vérification des faits et de contrôle ATS. Les PDF sont des références visuelles, pas des modèles exécutables ; leurs défauts et données d'exemple ne doivent pas être reproduits.

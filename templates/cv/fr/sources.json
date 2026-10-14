@@ -1,0 +1,49 @@
+{
+  "uploaded_on": "2026-10-14",
+  "styles": [
+    {
+      "style_id": "FR-S01",
+      "language": "fr",
+      "file": "FR-S01-Auditrice-Vert.pdf",
+      "original_filename": "CV Professionnel Auditrice 1.pdf",
+      "classification": "VISUAL_EXAMPLE",
+      "candidate_evidence": false,
+      "bytes": 75399,
+      "sha256": "8dbc92e3779da90fbf4b3248ca5453b757a817911dbb281a667c714db72f675d",
+      "git_blob_sha1": "0d522f41988d3bbfe2b9eb6f6513e6a07fe79a15"
+    },
+    {
+      "style_id": "FR-S02",
+      "language": "fr",
+      "file": "FR-S02-Professionnel-Sable.pdf",
+      "original_filename": "CV Professionnel 2.pdf",
+      "classification": "VISUAL_EXAMPLE",
+      "candidate_evidence": false,
+      "bytes": 86382,
+      "sha256": "4b4d471b60db13448ed2737988c07a6caac36cbc559eec53665e9217ec3a9d60",
+      "git_blob_sha1": "c985ca62f3a1f1f3e820de850b3e5f575e385a3a"
+    },
+    {
+      "style_id": "FR-S03",
+      "language": "fr",
+      "file": "FR-S03-Moderne-Beige.pdf",
+      "original_filename": "CV  Vitae Moderne Beige 3.pdf",
+      "classification": "VISUAL_EXAMPLE",
+      "candidate_evidence": false,
+      "bytes": 72402,
+      "sha256": "4870fb2976e9b13e24eba4b32cd12bcb5750c30ad94c58aa55d113ae3fa15d7b",
+      "git_blob_sha1": "b9a406b6d8def2bf83cf4c5e2660c53e587829fe"
+    },
+    {
+      "style_id": "FR-S04",
+      "language": "fr",
+      "file": "FR-S04-Formel-Ardoise.pdf",
+      "original_filename": "CV formal 4.pdf",
+      "classification": "VISUAL_EXAMPLE",
+      "candidate_evidence": false,
+      "bytes": 51551,
+      "sha256": "035a8b1a74ec506d50c4a3e48ab8323af76accb126c59f58d952062d3d819a7c",
+      "git_blob_sha1": "b4b29f05cec2b553b1e81e02786096fcf64cdf0c"
+    }
+  ]
+}
