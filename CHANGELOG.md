@@ -1,3 +1,14 @@
+## French workflow integration — 2026-10-14
+
+- Automatically check explicitly French CVs on registration/export and generate review reports/packets.
+- Route pending reviews through the planner; bind French review PASS to artifact bytes and reject stale approval at final release.
+- Handle empty, corrupt, missing and unsupported inputs as blocked reviews.
+- Repository validator and 31 tests pass; no new Python dependency.
+
+# French reference pack — 2026-10-14
+
+Added French source provenance and writing/design guidance, conservative preflight checks, and 14 sanitized regression scenarios. Checks flag reversed dates, repeated experience/profile content, software placeholders, and reviewer-confirmed role mismatches. Standalone CLI; no new dependencies or gate changes.
+
 # Changelog
 
 All material Career OS changes should be recorded here.
@@ -91,4 +102,5 @@ All material Career OS changes should be recorded here.
 - Upload the original binary reference documents and CV-template source files listed in the integrity manifests.
 - Add further automated date-integrity and artifact-extraction regression checks.
 - Add stable release tags after the first post-migration verification.
+
 

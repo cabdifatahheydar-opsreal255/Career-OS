@@ -88,7 +88,7 @@
           "artifact_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$",
-            "description": "Artifact fingerprint captured by a cover-letter specialist review."
+            "description": "Artifact fingerprint captured by a specialist review."
           }
         },
         "additionalProperties": false
@@ -109,8 +109,13 @@
       "items": {
         "type": "object"
       }
+    },
+    "document_language": {
+      "enum": [
+        "fr",
+        null
+      ]
     }
   },
   "additionalProperties": false
 }
-

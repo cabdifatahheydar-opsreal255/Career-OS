@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 COMMANDS = {
+    "review-french-cv": {
+        "owner": "Candidate Profile + Resume/CV Architect + International Market + Artifact QA",
+        "requires": ["registered CV"],
+        "produces": ["French preflight report", "specialist review packet"],
+        "next_stage": "REGRESSION_CHECK",
+    },
     "new-application": {
         "owner": "Orchestrator",
         "requires": [],
@@ -140,4 +146,5 @@ COMMANDS = {
         "next_stage": "INTAKE",
     },
 }
+
 

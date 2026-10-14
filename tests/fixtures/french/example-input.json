@@ -1,0 +1,12 @@
+{
+  "text": "Expériences professionnelles. Compétences : Excel, C++, SQL.",
+  "experiences": [
+    {
+      "role": "Analyste",
+      "employer": "Entreprise fictive",
+      "start": "2020",
+      "end": "2022"
+    }
+  ],
+  "role_alignment_review": "aligned"
+}
