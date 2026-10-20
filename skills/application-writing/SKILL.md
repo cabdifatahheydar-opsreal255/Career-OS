@@ -1606,3 +1606,9 @@ Do not copy the CV identity header onto the top of the cover letter by default.
 
 Candidate contact information may appear discreetly in the footer or signature area. The CV and cover letter should share a visual family without requiring identical top-of-page architecture.
 
+
+# Mandatory paired cover-letter delivery
+
+For every job cover-letter request, deliver **Style 1 — Evidence-led professional** and **Style 2 — Confident direct questions**, each as a complete letter. Apply the standing user preference, exact architecture, narrowly scoped opening/paragraph exception, review rules and regression scenarios in the "Two cover-letter styles" section of `skills/quality-gates/COVER_LETTER_OPENING_HOOK_STANDARD.md`. Read that section before Step 2 and Step 6. This pair is a required output, not an unnecessary extra. Later explicit single-style requests and employer submission constraints are handled as specified there.
+
+The output/handoff must include both private draft paths or texts, style IDs, per-variant claim maps and review results, and a brief choice recommendation. Do not claim either artifact released without its own reviews. Register only the user's chosen version in the existing single-letter runtime slot. The question-led format is authorized by the user's 2026-10-20 example; preserve its three-question structure while enforcing evidence integrity. Ordinary narrative/four-paragraph instructions elsewhere in this skill apply to Style 1; Style 2 uses the documented structure exception.
