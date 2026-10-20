@@ -134,3 +134,53 @@ BLOCK when:
 
 Runtime gate: `cover_letter_hook`. PASS requires a substantive specialist review note and the current artifact fingerprint; a task packet or keyword match alone is never PASS. Review again after any letter edit or export.
 
+
+# Two cover-letter styles — standing user preference (2026-10-20)
+
+For every job cover-letter request, produce TWO complete, separately labelled letters for the same vacancy and candidate:
+1. **Style 1 — Evidence-led professional** (`evidence_led`): preserve the existing evidence-first opening and concise professional narrative.
+2. **Style 2 — Confident direct questions** (`direct_questions`): use the question-led architecture below.
+
+Do not ask the user to choose a style before producing the pair. Provide a brief recommendation after both letters, grounded in the employer's stated requirements and the actual writing, without promising hiring results. The user chooses the version to use. A later explicit request for only one style overrides the pair for that request. Employer prohibitions or mandatory formats still control submission; label any incompatible alternative as an internal draft and explain why.
+
+## Style 2 architecture
+
+- Subject: "Different Application – [Job Title] Application", localized naturally into the application language (French: "Une candidature différente – [Intitulé du poste]"). An employer-required subject/reference takes precedence.
+- Appropriate salutation; never invent a hiring-manager name.
+- Short confident introduction inviting direct questions: e.g. "For your [role/team] vacancy, I have three direct questions for your hiring team."
+- Exactly THREE numbered questions, using "Would you be interested in hiring..." / "Would you be interested in bringing in..." or a natural localized equivalent such as "Seriez-vous intéressé(e) par un profil qui... ?"
+  1. Connect the highest-priority role need to concrete verified candidate work.
+  2. Connect a second role need to verified tools, methods or practical experience.
+  3. Connect a distinct evidenced contribution to the team's needs.
+- One short paragraph connecting the candidate's actual background to the employer's specific work and realistic contribution.
+- Conditional interview invitation: "If you answered yes to these questions, I would welcome an interview to discuss how I can contribute to [Company]." Mention a portfolio only when one exists and is suitable to share; do not invent availability.
+- Signoff, name, phone and email in the signature, using confirmed details.
+
+Preserve the user's confident question format, not the sample engineer's facts. Never import circuits, embedded systems, microcontrollers or other sample skills into another candidate's letter. Questions imply factual claims and require the same claim IDs and evidence checks as declarative sentences. "Zero margin for error", "consistently delivers top technical output", and "elevates standards" cannot be copied without specific supporting evidence; prefer concrete work and outcomes. Do not make unsupported generalizations about other applicants or claim "I do not send standard templates"; use the direct invitation above.
+
+## Explicit scope of the style exception
+
+Source: user's request on 2026-10-20 to receive both styles every time, followed by their three-question cover-letter example.
+For `direct_questions` only, the short introduction plus first numbered question is the opening review unit. This explicitly overrides the first-two-sentences evidence placement and the ordinary paragraph-only architecture in the application-writing skill, v5 composition defaults and related production checks. Candidate identity and strongest relevant evidence must appear in that opening unit. The numbered questions supply the evidence block; the contribution paragraph supplies employer/role connection; the interview invitation supplies the close. Do not fail or rewrite this style into Style 1 solely because it uses questions or a short introductory sentence.
+All truth, eligibility, business-letter layout, word limits, evidence integrity and artifact review requirements remain mandatory. Style 1 retains its existing opening rules.
+
+## Pair delivery and review
+
+Use one locked candidate evidence base and vacancy snapshot for both versions. Keep qualifications, dates, identity, metrics, gaps and contact values consistent. Match the job's application language unless the user requests otherwise. No placeholders in released letters. If evidence is insufficient for three distinct supported questions, return clearly labelled incomplete drafts and identify the missing evidence; never fill the gap with invented claims.
+
+Deliver two full letters, not two openings or a merged hybrid. Keep version labels and the choice recommendation outside the employer-facing text. When files are requested, export distinct `cover_letter_style_1` and `cover_letter_style_2` files and review each exported artifact separately. Record style ID, claim mapping, hook/layout reviews and any exception for each variant; one variant's PASS does not approve the other.
+
+The existing runtime has a single `artifacts.cover_letter` slot. Keep unselected alternatives as private draft outputs, never overwrite one with the other, and register only the chosen letter in that slot for final release. A paired writing output does not imply a new multi-artifact runtime API or authorize submission.
+
+## Regression acceptance scenarios
+
+- Ordinary cover-letter request: two complete letters, same candidate/job, distinct structures, short choice recommendation.
+- Style 1: existing evidence-led hook and business-letter layout preserved.
+- Style 2: exactly three numbered questions, supported and vacancy-specific, contribution paragraph, conditional interview invitation and signature.
+- Non-engineering candidate: no technical claims inherited from the example.
+- Unsupported absolute/performance claim: omit or replace with evidenced work; fail release if retained unsupported.
+- French vacancy: both letters in French; natural question phrasing.
+- Mandatory employer subject/format: comply; any incompatible alternative clearly marked internal.
+- Explicit single-style request: return only that style.
+- Missing evidence: incomplete draft status, no fabricated third capability or qualification.
+- Edit/export: refresh the affected variant's reviews; no reuse of another variant's PASS.
