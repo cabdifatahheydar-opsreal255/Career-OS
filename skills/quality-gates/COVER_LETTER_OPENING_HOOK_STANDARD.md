@@ -145,7 +145,7 @@ Do not ask the user to choose a style before producing the pair. Provide a brief
 
 ## Style 2 architecture
 
-- Subject: "Different Application – [Job Title] Application", localized naturally into the application language (French: "Une candidature différente – [Intitulé du poste]"). An employer-required subject/reference takes precedence.
+- Subject: "Different Application – [Job Title] Application", localized naturally into the application language (French: "Candidature différente – [Intitulé du poste]"). An employer-required subject/reference takes precedence.
 - Appropriate salutation; never invent a hiring-manager name.
 - Short confident introduction inviting direct questions: e.g. "For your [role/team] vacancy, I have three direct questions for your hiring team."
 - Exactly THREE numbered questions, using "Would you be interested in hiring..." / "Would you be interested in bringing in..." or a natural localized equivalent such as "Seriez-vous intéressé(e) par un profil qui... ?"
@@ -184,3 +184,36 @@ The existing runtime has a single `artifacts.cover_letter` slot. Keep unselected
 - Explicit single-style request: return only that style.
 - Missing evidence: incomplete draft status, no fabricated third capability or qualification.
 - Edit/export: refresh the affected variant's reviews; no reuse of another variant's PASS.
+
+
+## French Style 2 reference — user example supplied 2026-10-20
+
+Use this French structure when the application language is French. This is a style template, not candidate evidence. Replace every bracketed field from locked sources before release. Retain exactly three direct questions and the confident, courteous tone.
+
+> Objet : Candidature différente – [Intitulé du poste]
+>
+> Madame, Monsieur,
+>
+> Pour votre poste de [intitulé du poste], j’ai trois questions directes à votre équipe de recrutement :
+>
+> 1. Seriez-vous intéressé(e) par l’embauche d’un [identité professionnelle exacte] qui [activité ou réalisation vérifiée répondant au besoin principal du poste] ?
+> 2. Seriez-vous intéressé(e) par l’embauche d’un candidat ayant une expérience pratique de [outils, méthodes ou missions vérifiés utiles au poste] ?
+> 3. Seriez-vous intéressé(e) par l’intégration d’un [identité professionnelle exacte] qui [autre contribution concrète étayée par son expérience] ?
+>
+> Mon parcours est centré sur [domaines réellement pratiqués]. Dans ce poste, je pourrai mettre cette expérience au service de [Nom de l’entreprise] et contribuer à [mission, équipe ou projet confirmé dans l’offre ou par une source vérifiée].
+>
+> Si vous avez répondu oui à ces questions, je vous propose un entretien pour échanger sur mon expérience et discuter de ma contribution à [Nom de l’entreprise].
+>
+> Cordialement,
+>
+> [Votre nom]
+>
+> [Votre numéro de téléphone]
+>
+> [Votre adresse e-mail]
+
+Resolve gender and number naturally in the final letter, without guessing the recipient's identity. Use "Madame, Monsieur" when the recipient is unknown. Preserve the employer's required subject/reference if specified.
+
+The user's engineering sample establishes structure and tone only. Do not transfer its circuit design, microcontroller or signal-processing claims to another profession. Replace "marge d’erreur nulle", "systématiquement ... de haut niveau" and "élève les standards" with specific supported work unless the exact claim is substantiated. Introduce a technical portfolio only if an actual suitable portfolio exists. The direct introduction above replaces the unsupported comparison "La plupart des candidats..." and the claim "Je n’envoie pas de modèles standard", while retaining the user's question-led approach.
+
+French regression check: both styles must be complete French letters; Style 2 must retain the subject pattern, salutation, three numbered questions, contribution paragraph, conditional interview invitation and signature. No engineering evidence may appear merely because this example uses that profession.
