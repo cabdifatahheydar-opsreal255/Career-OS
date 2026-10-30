@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import Any, Dict
-from .cover_letter import COVER_LETTER_STANDARDS
+from .cover_letter import COVER_LETTER_STANDARDS, resolve_cover_letter_styles
 
 def make_packet(command: str, state: Dict[str, Any], inputs: Dict[str, Any]) -> Dict[str, Any]:
     packet = {
@@ -29,15 +29,25 @@ def make_packet(command: str, state: Dict[str, Any], inputs: Dict[str, Any]) -> 
             "pre_writing": [
                 "Record the loaded repository revision; do not assume an older installed package has current rules.",
                 "Record vacancy need/source, strongest VERIFIED/USER_CONFIRMED claim IDs, accurate identity and unresolved eligibility gaps.",
-                "Plan an evidence-led first two sentences; generic application announcements fail unless explicitly overridden by employer/user instructions.",
+                "Plan each style's opening review unit: first two sentences for evidence_led; introduction plus question 1 for get_job_done. Apply the documented style exception, not a blanket first-two-sentences rule.",
                 "Plan business-letter order; no CV candidate name/title/address/contact header without a documented explicit exception.",
             ],
             "release": [
-                "Inspect actual first two sentences and trace claims; record cover_letter_hook result with substantive review notes.",
+                "Inspect the actual style-specific opening review unit and trace claims; record cover_letter_hook result separately for each variant with substantive review notes.",
                 "Inspect rendered first page; record cover_letter_layout result with substantive review notes.",
                 "Only set PASS after review. Packets and successful PDF exports are not review results.",
                 "Any edit/export requires fresh reviews bound to the current artifact; final-release requires both PASS.",
             ],
         }
+    if command == "build-cover-letter":
+        packet["cover_letter_styles"] = resolve_cover_letter_styles(inputs.get("cover_letter_style"))
+        packet["cover_letter_delivery"] = {
+            "separate_complete_letters": True,
+            "subject": "standard_role_or_programme_application_subject",
+            "get_job_done_numbered_questions": 3,
+            "register_only_user_selected_variant": True,
+            "university_context": "Adapt to admissions and study goals; never imply employment.",
+        }
     return packet
+
 

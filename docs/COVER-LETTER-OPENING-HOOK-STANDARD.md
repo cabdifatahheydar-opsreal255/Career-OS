@@ -35,8 +35,11 @@ Separate `cover_letter_hook` and `cover_letter_layout` specialist reviews are re
 
 # Default delivery: two complete alternatives
 
-Every job cover-letter request now requires:
+Every cover-letter or university motivation-letter request now requires:
 1. **Style 1 — Evidence-led professional**: the existing style described above.
-2. **Style 2 — Confident direct questions**: short introduction, three numbered job-specific evidence-backed questions, contribution paragraph, conditional interview invitation and signature.
+2. **Style 2 — Get job done style**: short introduction, three numbered job-specific evidence-backed questions, contribution paragraph, conditional interview invitation and signature.
 
 Provide both in the application language with a short recommendation; the user chooses which to use. Follow the canonical standard's "Two cover-letter styles" section for the explicit Style 2 opening/paragraph exception, evidence checks, employer-format precedence and per-variant review. A later single-style request overrides the default pair. The example's engineering claims are never candidate evidence. The existing CLI still registers one selected letter for release.
+
+
+The named style, ordinary subject line and university adaptation are defined in [Cover letter styles](COVER-LETTER-STYLES.md).

@@ -220,6 +220,7 @@ See [Quick Start](docs/QUICKSTART.md) and [Workflow](docs/WORKFLOW.md).
 - [Quality Gates](docs/QUALITY-GATES.md)
 - [CV Design System](docs/CV-DESIGN-SYSTEM.md)
 - [CV & Cover Letter Production Standard](docs/CV-COVER-LETTER-PRODUCTION-STANDARD.md)
+- [Cover letter styles — Evidence-led professional and Get job done style](docs/COVER-LETTER-STYLES.md)
 - [Content Integrity](docs/CONTENT-INTEGRITY.md)
 - [Career OS v5 Specification](docs/V5-SPECIFICATION.md)
 - [AI Onboarding](docs/AI-ONBOARDING.md)
@@ -276,3 +277,4 @@ python -m career_os run-application --id demo --create-packet
 ```
 
 See [Execution Layer](docs/EXECUTION-LAYER.md).
+

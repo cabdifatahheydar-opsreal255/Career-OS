@@ -24,3 +24,8 @@ Default layout: Date → Hiring contact/team → Organisation → Location if us
 
 Never start with a generic application announcement or copy the CV identity header. Only a documented explicit employer instruction or user override changes these defaults. Inspect the final rendered letter and record separate `cover_letter_hook` and `cover_letter_layout` reviews before release.
 
+
+
+## Default styles
+
+Produce Evidence-led professional and Get job done style as separate letters unless the user explicitly requests one or the recipient requires a different format. Read [the canonical style guide](../../docs/COVER-LETTER-STYLES.md). The latter preserves exactly three supported questions and a standard application subject. Templates use placeholders only; never commit real applicant documents or personal contact details as reusable style examples.

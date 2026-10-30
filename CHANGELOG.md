@@ -110,3 +110,12 @@ All material Career OS changes should be recorded here.
 - Add stable release tags after the first post-migration verification.
 
 
+
+
+## Get job done cover-letter style — 2026-10-30
+
+- Name the existing question-led alternative Get job done style; retain direct_questions as a compatibility alias.
+- Pair it with Evidence-led professional for job and university motivation-letter requests unless one style is explicitly selected.
+- Use normal role/programme application subjects instead of the earlier Different Application prefix.
+- Add sanitized EN/FR templates, admissions adaptation, execution-packet style metadata and focused regression tests.
+- Preserve the single selected-letter release slot and artifact-bound review gates; add no applicant PII or application artifacts to the repository.
