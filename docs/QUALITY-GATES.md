@@ -219,3 +219,6 @@ Before writing, Application Writing records the current repository revision and 
 
 Runtime PASS is a manual specialist attestation with review notes, bound to the registered letter's SHA-256. Packet creation does not pass either gate. Missing, undocumented or stale reviews block `final-release`; a new letter registration/export invalidates both. The runtime does not automatically assess persuasiveness or verify eligibility.
 
+
+
+For Get job done style, the opening review unit is the introduction plus question 1, under the explicit style exception in the canonical hook standard. Apply `docs/COVER-LETTER-STYLES.md` to default-pair delivery, normal subject lines, three distinct evidence-backed questions and university adaptation. No style bypasses truth, eligibility or artifact-bound release checks.

@@ -137,15 +137,15 @@ Runtime gate: `cover_letter_hook`. PASS requires a substantive specialist review
 
 # Two cover-letter styles — standing user preference (2026-10-20)
 
-For every job cover-letter request, produce TWO complete, separately labelled letters for the same vacancy and candidate:
+For every cover-letter or university motivation-letter request, produce TWO complete, separately labelled letters for the same vacancy and candidate:
 1. **Style 1 — Evidence-led professional** (`evidence_led`): preserve the existing evidence-first opening and concise professional narrative.
-2. **Style 2 — Confident direct questions** (`direct_questions`): use the question-led architecture below.
+2. **Style 2 — Get job done style** (`get_job_done`, legacy alias `direct_questions`): use the question-led architecture below.
 
 Do not ask the user to choose a style before producing the pair. Provide a brief recommendation after both letters, grounded in the employer's stated requirements and the actual writing, without promising hiring results. The user chooses the version to use. A later explicit request for only one style overrides the pair for that request. Employer prohibitions or mandatory formats still control submission; label any incompatible alternative as an internal draft and explain why.
 
 ## Style 2 architecture
 
-- Subject: "Different Application – [Job Title] Application", localized naturally into the application language (French: "Candidature différente – [Intitulé du poste]"). An employer-required subject/reference takes precedence.
+- Subject: "Application for [Job Title] at [Organization]" (French: "Candidature au poste de [intitulé] – [organisation]"). For university admissions use "Candidature au [programme] – [université]". Never prefix "Different Application", "Candidature différente", or the internal style name unless explicitly requested. An employer/university-required subject/reference takes precedence.
 - Appropriate salutation; never invent a hiring-manager name.
 - Short confident introduction inviting direct questions: e.g. "For your [role/team] vacancy, I have three direct questions for your hiring team."
 - Exactly THREE numbered questions, using "Would you be interested in hiring..." / "Would you be interested in bringing in..." or a natural localized equivalent such as "Seriez-vous intéressé(e) par un profil qui... ?"
@@ -161,7 +161,7 @@ Preserve the user's confident question format, not the sample engineer's facts. 
 ## Explicit scope of the style exception
 
 Source: user's request on 2026-10-20 to receive both styles every time, followed by their three-question cover-letter example.
-For `direct_questions` only, the short introduction plus first numbered question is the opening review unit. This explicitly overrides the first-two-sentences evidence placement and the ordinary paragraph-only architecture in the application-writing skill, v5 composition defaults and related production checks. Candidate identity and strongest relevant evidence must appear in that opening unit. The numbered questions supply the evidence block; the contribution paragraph supplies employer/role connection; the interview invitation supplies the close. Do not fail or rewrite this style into Style 1 solely because it uses questions or a short introductory sentence.
+For `get_job_done` (including legacy alias `direct_questions`) only, the short introduction plus first numbered question is the opening review unit. This explicitly overrides the first-two-sentences evidence placement and the ordinary paragraph-only architecture in the application-writing skill, v5 composition defaults and related production checks. Candidate identity and strongest relevant evidence must appear in that opening unit. The numbered questions supply the evidence block; the contribution paragraph supplies employer/role connection; the interview invitation supplies the close. Do not fail or rewrite this style into Style 1 solely because it uses questions or a short introductory sentence.
 All truth, eligibility, business-letter layout, word limits, evidence integrity and artifact review requirements remain mandatory. Style 1 retains its existing opening rules.
 
 ## Pair delivery and review
@@ -190,7 +190,7 @@ The existing runtime has a single `artifacts.cover_letter` slot. Keep unselected
 
 Use this French structure when the application language is French. This is a style template, not candidate evidence. Replace every bracketed field from locked sources before release. Retain exactly three direct questions and the confident, courteous tone.
 
-> Objet : Candidature différente – [Intitulé du poste]
+> Objet : Candidature au poste de [intitulé du poste] – [organisation]
 >
 > Madame, Monsieur,
 >
@@ -217,3 +217,8 @@ Resolve gender and number naturally in the final letter, without guessing the re
 The user's engineering sample establishes structure and tone only. Do not transfer its circuit design, microcontroller or signal-processing claims to another profession. Replace "marge d’erreur nulle", "systématiquement ... de haut niveau" and "élève les standards" with specific supported work unless the exact claim is substantiated. Introduce a technical portfolio only if an actual suitable portfolio exists. The direct introduction above replaces the unsupported comparison "La plupart des candidats..." and the claim "Je n’envoie pas de modèles standard", while retaining the user's question-led approach.
 
 French regression check: both styles must be complete French letters; Style 2 must retain the subject pattern, salutation, three numbered questions, contribution paragraph, conditional interview invitation and signature. No engineering evidence may appear merely because this example uses that profession.
+
+
+## Get job done style clarification — 2026-10-30
+
+Source: the user supplied a midwife letter and named its format **Get job done style**. The supplied ordinary application subject supersedes the earlier “different application” subject. Preserve the two-style default, with Evidence-led professional as Style 1 and Get job done style as Style 2. Read `docs/COVER-LETTER-STYLES.md` for reusable EN/FR structures and university adaptation. Keep `direct_questions` as a compatibility alias; it does not create a third style. Internal style labels belong in filenames and delivery notes, not in the letter subject/body. Personal details and clinical claims in the sample are not reusable candidate evidence.
