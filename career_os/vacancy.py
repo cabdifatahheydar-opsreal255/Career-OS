@@ -45,7 +45,7 @@ def html_to_text(raw_html: str) -> str:
     parser.feed(raw_html)
     text = html.unescape(" ".join(parser.parts))
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
-    text = re.sub(r"\n\s*\n+", "\\n\\n", text)
+    text = re.sub(r"\n\s*\n+", "\n\n", text)
     return text.strip()
 
 
