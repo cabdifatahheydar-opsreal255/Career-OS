@@ -236,7 +236,7 @@ class ExecutionLayerTests(unittest.TestCase):
     def test_html_to_text_preserves_paragraph_separation(self):
         from career_os.vacancy import html_to_text
 
-        self.assertIn("\\n\\n", html_to_text("<p>First</p><p>Second</p>"))
+        self.assertIn("\n\n", html_to_text("<p>First</p><p>Second</p>"))
 
     def test_fetch_vacancy_rejects_non_http_schemes_and_credentials(self):
         for url in (
