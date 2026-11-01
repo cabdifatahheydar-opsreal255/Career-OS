@@ -44,8 +44,8 @@ def html_to_text(raw_html: str) -> str:
     parser = _VisibleTextParser()
     parser.feed(raw_html)
     text = html.unescape(" ".join(parser.parts))
-    text = re.sub(r"[ \\t\\r\\f\\v]+", " ", text)
-    text = re.sub(r"\\n\\s*\\n+", "\\n\\n", text)
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\\n\\n", text)
     return text.strip()
 
 
@@ -186,6 +186,8 @@ def fetch_url(url: str, timeout: int = 20) -> Dict[str, str]:
         target = _validated_target(current_url)
         status, location, raw, charset = _request_once(target, timeout)
         if status not in _REDIRECT_STATUSES:
+            if len(raw) > _MAX_RESPONSE_BYTES:
+                raise ValueError("Vacancy response exceeds the 2 MiB size limit.")
             html_text = raw.decode(charset, errors="replace")
             return {
                 "url": url,

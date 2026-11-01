@@ -272,6 +272,15 @@ class ExecutionLayerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "2 MiB"):
             fetch_url("http://jobs.example.test/opening")
 
+    @patch("career_os.vacancy._request_once")
+    @patch("career_os.vacancy.socket.getaddrinfo")
+    def test_fetch_vacancy_enforces_redirect_limit(self, getaddrinfo, request_once):
+        getaddrinfo.return_value = [(2, 1, 6, "", ("93.184.216.34", 80))]
+        request_once.return_value = (302, "/next", b"", "utf-8")
+        with self.assertRaisesRegex(ValueError, "redirect limit"):
+            fetch_url("http://jobs.example.test/opening")
+        self.assertEqual(request_once.call_count, 6)
+
 
 if __name__ == "__main__":
     unittest.main()
