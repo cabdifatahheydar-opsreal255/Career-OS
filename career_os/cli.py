@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -30,8 +31,37 @@ from .vacancy import fetch_url
 DEFAULT_WORKSPACE = Path(".career-os")
 
 
+def validate_application_id(application_id: str) -> str:
+    """Return a safe single path-component application identifier."""
+    if not isinstance(application_id, str) or not re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", application_id
+    ):
+        raise ValueError("Invalid application ID.")
+    return application_id
+
+
 def _app_root(workspace: Path, application_id: str) -> Path:
-    return workspace / "applications" / application_id
+    validate_application_id(application_id)
+    workspace_root = workspace.resolve()
+    applications_path = workspace_root / "applications"
+    if applications_path.is_symlink():
+        raise ValueError("Applications directory must not be a symbolic link.")
+
+    applications_root = applications_path.resolve()
+    try:
+        applications_root.relative_to(workspace_root)
+    except ValueError as exc:
+        raise ValueError("Applications directory escapes workspace.") from exc
+
+    app_path = applications_root / application_id
+    if app_path.is_symlink():
+        raise ValueError("Application directory must not be a symbolic link.")
+    app_root = app_path.resolve()
+    try:
+        app_root.relative_to(applications_root)
+    except ValueError as exc:
+        raise ValueError("Application path escapes applications directory.") from exc
+    return app_root
 
 
 def _state_path(workspace: Path, application_id: str) -> Path:

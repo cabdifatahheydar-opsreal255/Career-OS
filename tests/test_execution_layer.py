@@ -4,6 +4,10 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from career_os.cli import _app_root, validate_application_id
+from career_os.vacancy import fetch_url
 
 
 class ExecutionLayerTests(unittest.TestCase):
@@ -196,6 +200,77 @@ class ExecutionLayerTests(unittest.TestCase):
             result = self.run_cli("--workspace", td, "final-release", "--id", "demo")
             self.assertEqual(result.returncode, 2)
             self.assertIn("BLOCKED", result.stdout)
+
+    def test_application_id_validation_and_path_containment(self):
+        self.assertEqual(validate_application_id("role-2026_v2.1"), "role-2026_v2.1")
+        for invalid in ("..", ".", "../escape", "/tmp/escape", "nested/name", "nested\\\\name", ""):
+            with self.subTest(application_id=invalid):
+                with self.assertRaises(ValueError):
+                    validate_application_id(invalid)
+
+        with tempfile.TemporaryDirectory() as td:
+            workspace = Path(td)
+            expected = (workspace / "applications" / "role-1").resolve()
+            self.assertEqual(_app_root(workspace, "role-1"), expected)
+
+    def test_application_path_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as td:
+            workspace = Path(td) / "workspace"
+            outside = Path(td) / "outside"
+            (workspace / "applications").mkdir(parents=True)
+            outside.mkdir()
+            (workspace / "applications" / "demo").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                _app_root(workspace, "demo")
+
+    def test_applications_directory_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as td:
+            workspace = Path(td) / "workspace"
+            outside = Path(td) / "outside"
+            workspace.mkdir()
+            outside.mkdir()
+            (workspace / "applications").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                _app_root(workspace, "demo")
+
+    def test_fetch_vacancy_rejects_non_http_schemes_and_credentials(self):
+        for url in (
+            "file:///etc/passwd",
+            "ftp://example.com/job",
+            "http://user:password@example.com/job",
+            "http://example.com:8080/job",
+        ):
+            with self.subTest(url=url):
+                with self.assertRaises(ValueError):
+                    fetch_url(url)
+
+    @patch("career_os.vacancy.socket.getaddrinfo")
+    def test_fetch_vacancy_rejects_private_dns_resolution(self, getaddrinfo):
+        getaddrinfo.return_value = [
+            (2, 1, 6, "", ("10.0.0.8", 80))
+        ]
+        with self.assertRaisesRegex(ValueError, "non-public"):
+            fetch_url("http://jobs.example.test/opening")
+
+    @patch("career_os.vacancy._request_once")
+    @patch("career_os.vacancy.socket.getaddrinfo")
+    def test_fetch_vacancy_revalidates_redirect_destination(self, getaddrinfo, request_once):
+        getaddrinfo.side_effect = [
+            [(2, 1, 6, "", ("93.184.216.34", 80))],
+            [(2, 1, 6, "", ("127.0.0.1", 80))],
+        ]
+        request_once.return_value = (302, "http://internal.example.test/private", b"", "utf-8")
+        with self.assertRaisesRegex(ValueError, "non-public"):
+            fetch_url("http://jobs.example.test/opening")
+        request_once.assert_called_once()
+
+    @patch("career_os.vacancy._request_once")
+    @patch("career_os.vacancy.socket.getaddrinfo")
+    def test_fetch_vacancy_enforces_response_size_limit(self, getaddrinfo, request_once):
+        getaddrinfo.return_value = [(2, 1, 6, "", ("93.184.216.34", 80))]
+        request_once.return_value = (200, None, b"x" * (2 * 1024 * 1024 + 1), "utf-8")
+        with self.assertRaisesRegex(ValueError, "2 MiB"):
+            fetch_url("http://jobs.example.test/opening")
 
 
 if __name__ == "__main__":
